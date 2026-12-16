@@ -44,11 +44,21 @@ REGIONS = {
     "쿠알라룸푸르/Kuala Lumpur": "Ticket2U", "타이베이/Taipei": "Tixcraft",
     "홍콩/Hong Kong": "HK Ticketing", "도쿄/Tokyo": "eplus",
     "오사카/Osaka": "eplus",
+    # 남미
+    "상파울루/Sao Paulo": "Ticketmaster BR", "산티아고/Santiago": "Puntoticket",
+    "부에노스아이레스/Buenos Aires": "Ticketek AR", "보고타/Bogota": "TuBoleta",
+    "리마/Lima": "Teleticket",
+    # 중앙아시아
+    "알마티/Almaty": "Ticketon", "타슈켄트/Tashkent": "iTicket",
 }
 CITY_WORDS = ["bangkok", "방콕", "singapore", "싱가포르", "manila", "마닐라",
               "jakarta", "자카르타", "kuala lumpur", "쿠알라룸푸르",
               "taipei", "타이베이", "hong kong", "홍콩", "tokyo", "도쿄",
-              "osaka", "오사카", "asia", "아시아"]
+              "osaka", "오사카", "asia", "아시아",
+              "sao paulo", "são paulo", "상파울루", "santiago", "산티아고",
+              "buenos aires", "부에노스아이레스", "bogota", "bogotá", "보고타",
+              "lima", "리마", "almaty", "알마티", "tashkent", "타슈켄트",
+              "south america", "남미", "latin america"]
 TOUR_WORDS = ["world tour", "월드투어", "concert", "콘서트", "tour", "투어",
               "fan concert", "팬콘", "fan meeting", "팬미팅"]
 
