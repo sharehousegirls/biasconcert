@@ -1,0 +1,38 @@
+name: Collect KOPIS concerts
+
+on:
+  schedule:
+    # 매일 06:00 KST (21:00 UTC 전날)
+    - cron: "0 21 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collect roster concerts from KOPIS
+        env:
+          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
+        run: python3 ingest/kopis_roster.py
+      - name: Embed events into index.html
+        run: python3 ingest/update_index.py
+      - name: Run tests
+        run: node tests/test_core.mjs
+      - name: Commit if changed
+        run: |
+          git config user.name "biasconcert-bot"
+          git config user.email "contact@biasconcert.com"
+          git add data/roster_events_kopis.json index.html
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "data: KOPIS 공연 일정 자동 갱신 $(date -u +%F)"
+            git push
+          fi

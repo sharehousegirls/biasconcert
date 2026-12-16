@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K-pop 공연 일정 캘린더 (프로토타입 v0.2 (KOPIS 실데이터))</title>
+<meta name="description" content="K-pop 아티스트의 국내·해외 공연 일정을 팔로우하고 캘린더로 내보내는 프로토타입">
+<style>
+  :root{
+    --bg:#0f1117; --panel:#171a23; --panel2:#1e2230; --line:#2a2f42;
+    --text:#eef0f7; --muted:#9aa3ba; --accent:#ff5c8a; --accent2:#7c6cff;
+    --ok:#3ddc97; --warn-bg:#3a2b12; --warn-line:#8a6a1f; --warn-text:#ffd98a;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  a{color:#9db4ff}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px 16px 64px}
+  header h1{font-size:26px;margin:8px 0 4px}
+  header p{color:var(--muted);margin:0 0 14px}
+  .banner{background:var(--warn-bg);border:1px solid var(--warn-line);color:var(--warn-text);border-radius:var(--radius);padding:12px 14px;font-size:14px;margin-bottom:16px}
+  .banner strong{color:#ffe9b0}
+  section{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:16px}
+  section h2{font-size:17px;margin:0 0 12px}
+  .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .controls label{font-size:14px;color:var(--muted);display:flex;gap:6px;align-items:center}
+  input[type="search"],select{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-size:14px;min-height:40px}
+  input[type="search"]{min-width:200px;flex:1}
+  button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer;min-height:40px}
+  button:hover{border-color:var(--accent2)}
+  button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;font-weight:600}
+  button[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent2);color:#fff}
+  .artists{display:flex;flex-wrap:wrap;gap:8px}
+  .artist{border-radius:999px;padding:8px 13px;font-size:14px}
+  .artist[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;font-weight:600}
+  .artist .ko{opacity:.75;font-size:12px;margin-left:4px}
+  .monthbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .monthbar h3{margin:0;font-size:18px;min-width:130px;text-align:center}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .dow{text-align:center;color:var(--muted);font-size:12px;padding:4px 0}
+  .day{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:92px;padding:6px;font-size:12px;overflow:hidden}
+  .day.empty{background:transparent;border-color:transparent}
+  .day .num{font-weight:700;margin-bottom:4px}
+  .day.today{outline:2px solid var(--accent)}
+  .ev{display:block;width:100%;text-align:left;background:#262c42;border:1px solid #39415f;border-radius:8px;padding:4px 6px;margin:0 0 4px;font-size:11.5px;line-height:1.35;min-height:0}
+  .ev b{display:block;font-size:12px}
+  .ev span{color:var(--muted)}
+  .list{display:grid;gap:10px}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:13px 14px;text-align:left;width:100%}
+  .card h3{margin:0 0 4px;font-size:16px}
+  .card .meta{color:var(--muted);font-size:13.5px}
+  .badge{display:inline-block;background:#262c42;border:1px solid #39415f;border-radius:999px;padding:1px 9px;font-size:12px;margin-right:6px;color:#c7cdea}
+  .empty-msg{color:var(--muted);padding:18px 4px;text-align:center}
+  dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;max-width:min(560px,92vw);width:100%;padding:0}
+  dialog::backdrop{background:rgba(0,0,0,.6)}
+  .detail{padding:20px}
+  .detail h3{margin:0 0 6px;font-size:20px}
+  .detail dl{display:grid;grid-template-columns:110px 1fr;gap:7px 12px;margin:14px 0;font-size:14.5px}
+  .detail dt{color:var(--muted)}
+  .detail dd{margin:0}
+  .detail .close-row{display:flex;justify-content:flex-end;gap:8px}
+  .hint{color:var(--muted);font-size:13px}
+  .count{color:var(--muted);font-size:13.5px;margin-left:auto}
+  footer{color:var(--muted);font-size:13px}
+  @media (max-width:640px){
+    header h1{font-size:21px}
+    .day{min-height:64px;padding:4px}
+    .ev span{display:none}
+    .ev b{font-size:10.5px}
+    input[type="search"]{min-width:140px}
+    .detail dl{grid-template-columns:92px 1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>K-pop 공연 일정 캘린더</h1>
+    <p>좋아하는 아티스트를 팔로우하면 국내 공연과 월드투어 일정을 한 캘린더에서 보고, 내 캘린더 파일(.ics)로 내보낼 수 있습니다. 프로토타입 v0.2 (KOPIS 실데이터)</p>
+  </header>
+
+  <div class="banner" role="note">
+    <strong>실데이터 안내:</strong> 아래 일정은 KOPIS(공연예술통합전산망) OpenAPI에서 2026-12-16에 수집한 <strong>실제 공연 일정</strong>입니다.
+    팔로우 대상 24팀 중 향후 약 3개월 안에 KOPIS에 등록된 공연만 표시되며, 해외 공연은 Ticketmaster 연동 후 추가됩니다. 예매 오픈 일시는 KOPIS에 없어 아직 표시되지 않습니다.
+  </div>
+
+  <section aria-labelledby="h-artists">
+    <h2 id="h-artists">아티스트 팔로우</h2>
+    <div class="artists" id="artistChips"></div>
+    <p class="hint" id="followSummary"></p>
+  </section>
+
+  <section aria-labelledby="h-controls">
+    <h2 id="h-controls">일정 찾기</h2>
+    <div class="controls">
+      <input type="search" id="search" placeholder="아티스트·도시·공연장 검색" aria-label="검색">
+      <label>국가
+        <select id="countryFilter" aria-label="국가 필터"></select>
+      </label>
+      <label><input type="checkbox" id="followOnly"> 팔로우한 아티스트만</label>
+      <span class="count" id="resultCount"></span>
+    </div>
+    <div class="controls" style="margin-top:12px">
+      <button id="viewCalendar" aria-pressed="true">월간 캘린더</button>
+      <button id="viewList" aria-pressed="false">목록</button>
+      <button id="exportIcs" class="primary">팔로우 일정 .ics 내보내기</button>
+    </div>
+    <p class="hint">내보내기는 팔로우한 아티스트의 일정만 담습니다. 팔로우가 없으면 전체 일정을 담습니다.</p>
+  </section>
+
+  <section aria-labelledby="h-schedule">
+    <h2 id="h-schedule">공연 일정</h2>
+    <div id="calendarView">
+      <div class="monthbar">
+        <button id="prevMonth" aria-label="이전 달">←</button>
+        <h3 id="monthTitle"></h3>
+        <button id="nextMonth" aria-label="다음 달">→</button>
+      </div>
+      <div class="cal" id="calendarGrid"></div>
+    </div>
+    <div id="listView" hidden>
+      <div class="list" id="eventList"></div>
+    </div>
+  </section>
+
+  <footer>
+    데이터 출처 계획: 국내 공연은 KOPIS(공연예술통합전산망) OpenAPI, 해외 공연은 Ticketmaster Discovery API.
+    현재 화면의 일정은 KOPIS 실데이터이며, 출처는 KOPIS 공연예술통합전산망입니다.
+  </footer>
+</div>
+
+<dialog id="detailDialog" aria-labelledby="detailTitle">
+  <div class="detail">
+    <h3 id="detailTitle"></h3>
+    <div id="detailBadges"></div>
+    <dl id="detailBody"></dl>
+    <div class="close-row">
+      <button id="detailExport">이 일정 .ics 받기</button>
+      <button id="detailClose" class="primary">닫기</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+/* 순수 로직/데이터. tests/test_core.mjs가 아래 CORE 구간을 추출해 검증한다. */
+/* CORE START */
+const ARTISTS = [
+  {id:"bts", name:"BTS", ko:"방탄소년단", aliases:["방탄소년단","Bangtan"]},
+  {id:"blackpink", name:"BLACKPINK", ko:"블랙핑크", aliases:["블랙핑크"]},
+  {id:"twice", name:"TWICE", ko:"트와이스", aliases:["트와이스"]},
+  {id:"seventeen", name:"SEVENTEEN", ko:"세븐틴", aliases:["세븐틴","SVT"]},
+  {id:"stray-kids", name:"Stray Kids", ko:"스트레이 키즈", aliases:["스트레이 키즈","스키즈","SKZ"]},
+  {id:"enhypen", name:"ENHYPEN", ko:"엔하이픈", aliases:["엔하이픈"]},
+  {id:"txt", name:"TOMORROW X TOGETHER", ko:"투모로우바이투게더", aliases:["투바투","TXT"]},
+  {id:"ive", name:"IVE", ko:"아이브", aliases:["아이브"]},
+  {id:"aespa", name:"aespa", ko:"에스파", aliases:["에스파"]},
+  {id:"le-sserafim", name:"LE SSERAFIM", ko:"르세라핌", aliases:["르세라핌"]},
+  {id:"nct", name:"NCT", ko:"엔시티", aliases:["엔시티","NCT 127","NCT DREAM"]},
+  {id:"exo", name:"EXO", ko:"엑소", aliases:["엑소"]},
+  {id:"ateez", name:"ATEEZ", ko:"에이티즈", aliases:["에이티즈"]},
+  {id:"itzy", name:"ITZY", ko:"있지", aliases:["있지"]},
+  {id:"gidle", name:"(G)I-DLE", ko:"여자아이들", aliases:["여자아이들","아이들","i-dle"]},
+  {id:"riize", name:"RIIZE", ko:"라이즈", aliases:["라이즈"]},
+  {id:"boynextdoor", name:"BOYNEXTDOOR", ko:"보이넥스트도어", aliases:["보넥도"]},
+  {id:"zerobaseone", name:"ZEROBASEONE", ko:"제로베이스원", aliases:["제베원","ZB1"]},
+  {id:"treasure", name:"TREASURE", ko:"트레저", aliases:["트레저"]},
+  {id:"illit", name:"ILLIT", ko:"아일릿", aliases:["아일릿"]},
+  {id:"babymonster", name:"BABYMONSTER", ko:"베이비몬스터", aliases:["베몬"]},
+  {id:"andteam", name:"&TEAM", ko:"앤팀", aliases:["앤팀"]},
+  {id:"iu", name:"IU", ko:"아이유", aliases:["아이유"]},
+  {id:"gdragon", name:"G-DRAGON", ko:"지드래곤", aliases:["지드래곤","GD"]}
+];
+const ARTIST_BY_ID = Object.fromEntries(ARTISTS.map(a => [a.id, a]));
+
+/* KOPIS 실데이터 (2026-12-16 수집). 스키마는 Ticketmaster 수집 결과와도 호환되게 설계했다.
+   date/time은 공연 현지 기준, timezone은 IANA 시간대, presaleAt/generalSaleAt은 오프셋 포함 ISO 8601. */
+const EVENTS = [
+  {"id": "kopis-PF302861-1", "artistId": "le-sserafim", "title": "LE SSERAFIM TOUR: PUREFLOW [오사카]", "date": "2026-12-19", "time": "17:00", "timezone": "Asia/Tokyo", "city": "오사카", "country": "일본", "countryCode": "JP", "venue": "교세라 돔 오사카", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "놀유니버스", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014089"},
+  {"id": "kopis-PF302861-2", "artistId": "le-sserafim", "title": "LE SSERAFIM TOUR: PUREFLOW [오사카]", "date": "2026-12-20", "time": "16:00", "timezone": "Asia/Tokyo", "city": "오사카", "country": "일본", "countryCode": "JP", "venue": "교세라 돔 오사카", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "놀유니버스", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26014089"},
+  {"id": "kopis-PF308489-1", "artistId": "stray-kids", "title": "Stray Kids World Tour: RUN IT SEOUL SPECIAL", "date": "2027-01-01", "time": "18:00", "timezone": "Asia/Seoul", "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "고척스카이돔", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "놀유니버스", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016788"},
+  {"id": "kopis-PF308489-2", "artistId": "stray-kids", "title": "Stray Kids World Tour: RUN IT SEOUL SPECIAL", "date": "2027-01-02", "time": "17:00", "timezone": "Asia/Seoul", "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "고척스카이돔", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "놀유니버스", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016788"},
+  {"id": "kopis-PF307656-1", "artistId": "exo", "title": "EXO-KASE Fancon Tour: SILENT CITY [서울]", "date": "2027-01-08", "time": "19:00", "timezone": "Asia/Seoul", "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "고려대학교 화정체육관", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "멜론티켓", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214310"},
+  {"id": "kopis-PF307656-2", "artistId": "exo", "title": "EXO-KASE Fancon Tour: SILENT CITY [서울]", "date": "2027-01-09", "time": "18:00", "timezone": "Asia/Seoul", "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "고려대학교 화정체육관", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "멜론티켓", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214310"},
+  {"id": "kopis-PF307656-3", "artistId": "exo", "title": "EXO-KASE Fancon Tour: SILENT CITY [서울]", "date": "2027-01-10", "time": "17:00", "timezone": "Asia/Seoul", "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "고려대학교 화정체육관", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "멜론티켓", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214310"},
+  {"id": "kopis-PF305189-1", "artistId": "nct", "title": "NCT WISH 2nd CONCERT TOUR INTO THE WISH: Face Our WISH [서울]", "date": "2027-01-15", "time": "18:00", "timezone": "Asia/Seoul", "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "고척스카이돔", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "멜론티켓", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214071"},
+  {"id": "kopis-PF305189-2", "artistId": "nct", "title": "NCT WISH 2nd CONCERT TOUR INTO THE WISH: Face Our WISH [서울]", "date": "2027-01-16", "time": "17:00", "timezone": "Asia/Seoul", "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "고척스카이돔", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "멜론티켓", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214071"},
+  {"id": "kopis-PF308031-1", "artistId": "ateez", "title": "ATEEZ WORLD TOUR: ZERO TO ALL [인천]", "date": "2027-01-22", "time": "19:00", "timezone": "Asia/Seoul", "city": "인천", "country": "대한민국", "countryCode": "KR", "venue": "네이버 아레나 앳 인스파이어", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "놀유니버스", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015983"},
+  {"id": "kopis-PF308031-2", "artistId": "ateez", "title": "ATEEZ WORLD TOUR: ZERO TO ALL [인천]", "date": "2027-01-23", "time": "17:00", "timezone": "Asia/Seoul", "city": "인천", "country": "대한민국", "countryCode": "KR", "venue": "네이버 아레나 앳 인스파이어", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "놀유니버스", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015983"},
+  {"id": "kopis-PF308031-3", "artistId": "ateez", "title": "ATEEZ WORLD TOUR: ZERO TO ALL [인천]", "date": "2027-01-24", "time": "16:00", "timezone": "Asia/Seoul", "city": "인천", "country": "대한민국", "countryCode": "KR", "venue": "네이버 아레나 앳 인스파이어", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "놀유니버스", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015983"}
+];
+
+function toggleFollow(follows, artistId){
+  const next = new Set(follows);
+  if(next.has(artistId)) next.delete(artistId); else next.add(artistId);
+  return next;
+}
+
+function eventMatchesQuery(ev, query){
+  const q = (query || "").trim().toLowerCase();
+  if(!q) return true;
+  const a = ARTIST_BY_ID[ev.artistId];
+  const hay = [a ? a.name : "", a ? a.ko : "", ...(a ? a.aliases : []),
+               ev.title, ev.city, ev.country, ev.venue].join(" ").toLowerCase();
+  return q.split(/\s+/).every(tok => hay.includes(tok));
+}
+
+function filterEvents(events, opts){
+  const {query = "", countryCode = "", followOnly = false, follows = new Set()} = opts || {};
+  return events
+    .filter(ev => !countryCode || ev.countryCode === countryCode)
+    .filter(ev => !followOnly || follows.has(ev.artistId))
+    .filter(ev => eventMatchesQuery(ev, query))
+    .slice()
+    .sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time));
+}
+
+/* 현지 벽시계(date+time, timezone)를 UTC 순간으로 변환. Intl 오프셋을 반복 보정한다. */
+function zonedTimeToUtc(dateStr, timeStr, timeZone){
+  const [y, mo, d] = dateStr.split("-").map(Number);
+  const [h, mi] = timeStr.split(":").map(Number);
+  let utc = Date.UTC(y, mo - 1, d, h, mi);
+  const fmt = new Intl.DateTimeFormat("en-US", {timeZone, hourCycle:"h23",
+    year:"numeric", month:"2-digit", day:"2-digit", hour:"2-digit", minute:"2-digit", second:"2-digit"});
+  for(let i = 0; i < 3; i++){
+    const parts = Object.fromEntries(fmt.formatToParts(new Date(utc)).map(p => [p.type, p.value]));
+    const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+    const diff = Date.UTC(y, mo - 1, d, h, mi) - asUtc;
+    if(diff === 0) break;
+    utc += diff;
+  }
+  return new Date(utc);
+}
+
+function formatInZone(instant, timeZone){
+  return new Intl.DateTimeFormat("ko-KR", {timeZone, month:"numeric", day:"numeric",
+    weekday:"short", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).format(instant);
+}
+
+function eventInstant(ev){ return zonedTimeToUtc(ev.date, ev.time, ev.timezone); }
+
+function dualTimeLabel(ev){
+  const instant = eventInstant(ev);
+  const local = formatInZone(instant, ev.timezone);
+  if(ev.timezone === "Asia/Seoul") return `한국시간 ${local}`;
+  return `현지 ${local} · 한국시간 ${formatInZone(instant, "Asia/Seoul")}`;
+}
+
+function icsEscape(s){
+  return String(s ?? "").replace(/\\/g, "\\\\").replace(/;/g, "\\;")
+    .replace(/,/g, "\\,").replace(/\r?\n/g, "\\n");
+}
+function icsUtc(d){
+  const p = n => String(n).padStart(2, "0");
+  return `${d.getUTCFullYear()}${p(d.getUTCMonth() + 1)}${p(d.getUTCDate())}T${p(d.getUTCHours())}${p(d.getUTCMinutes())}${p(d.getUTCSeconds())}Z`;
+}
+function foldLine(line){
+  const out = [];
+  let rest = line;
+  while(rest.length > 73){ out.push(rest.slice(0, 73)); rest = " " + rest.slice(73); }
+  out.push(rest);
+  return out;
+}
+
+function buildIcs(events, now){
+  const stamp = icsUtc(now || new Date());
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
+    "PRODID:-//personal-plan//kpop-concert-calendar//KO",
+    "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "X-WR-CALNAME:K-pop 공연 일정"];
+  for(const ev of events){
+    const a = ARTIST_BY_ID[ev.artistId];
+    const start = eventInstant(ev);
+    const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+    const desc = [
+      `아티스트: ${a ? a.name : ev.artistId}`,
+      `공연 현지시간: ${ev.date} ${ev.time} (${ev.timezone})`,
+      `한국시간: ${formatInZone(start, "Asia/Seoul")}`,
+      ev.presaleAt ? `선예매: ${ev.presaleAt}` : null,
+      ev.generalSaleAt ? `일반예매: ${ev.generalSaleAt}` : null,
+      `예매처: ${ev.ticketSeller}`,
+      `데이터 출처: ${ev.source}${ev.sourceUrl ? " " + ev.sourceUrl : ""}`,
+      ev.source === "예시 데이터" ? "주의: 예시 데이터이며 실제 공연 일정이 아닙니다." : null
+    ].filter(Boolean).join("\n");
+    lines.push("BEGIN:VEVENT",
+      `UID:${ev.id}@kpop-concert-calendar.local`,
+      `DTSTAMP:${stamp}`,
+      `DTSTART:${icsUtc(start)}`,
+      `DTEND:${icsUtc(end)}`,
+      `SUMMARY:${icsEscape(ev.title)}`,
+      `LOCATION:${icsEscape(`${ev.venue}, ${ev.city}, ${ev.country}`)}`,
+      `DESCRIPTION:${icsEscape(desc)}`,
+      "END:VEVENT");
+  }
+  lines.push("END:VCALENDAR");
+  return lines.flatMap(foldLine).join("\r\n") + "\r\n";
+}
+/* CORE END */
+
+/* ---------- UI ---------- */
+const STORAGE_KEY = "kpop-calendar-follows-v1";
+const $ = id => document.getElementById(id);
+let follows = loadFollows();
+let view = "calendar";
+const firstEvent = EVENTS.slice().sort((a, b) => a.date.localeCompare(b.date))[0];
+let cursor = (() => { const [y, m] = firstEvent.date.split("-").map(Number); return {y, m: m - 1}; })();
+let detailEvent = null;
+
+function loadFollows(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(arr.filter(id => ARTIST_BY_ID[id]));
+  }catch(e){ return new Set(); }
+}
+function saveFollows(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify([...follows])); }catch(e){ /* 저장 불가 환경 무시 */ }
+}
+
+function renderArtists(){
+  $("artistChips").innerHTML = ARTISTS.map(a =>
+    `<button class="artist" data-artist="${a.id}" aria-pressed="${follows.has(a.id)}">${a.name}<span class="ko">${a.ko}</span></button>`
+  ).join("");
+  document.querySelectorAll("[data-artist]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      follows = toggleFollow(follows, btn.dataset.artist);
+      saveFollows();
+      render();
+    });
+  });
+  $("followSummary").textContent = follows.size
+    ? `팔로우 중: ${[...follows].map(id => ARTIST_BY_ID[id].name).join(", ")} (이 기기에 저장됨)`
+    : "아직 팔로우한 아티스트가 없습니다. 눌러서 팔로우하세요.";
+}
+
+function currentFiltered(){
+  return filterEvents(EVENTS, {
+    query: $("search").value,
+    countryCode: $("countryFilter").value,
+    followOnly: $("followOnly").checked,
+    follows
+  });
+}
+
+function renderCalendar(events){
+  const {y, m} = cursor;
+  $("monthTitle").textContent = `${y}년 ${m + 1}월`;
+  const first = new Date(Date.UTC(y, m, 1));
+  const startDow = first.getUTCDay();
+  const daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  const byDate = new Map();
+  for(const ev of events){
+    if(!byDate.has(ev.date)) byDate.set(ev.date, []);
+    byDate.get(ev.date).push(ev);
+  }
+  const todayStr = new Date().toLocaleDateString("en-CA", {timeZone: "Asia/Seoul"});
+  let html = ["일","월","화","수","목","금","토"].map(d => `<div class="dow">${d}</div>`).join("");
+  for(let i = 0; i < startDow; i++) html += `<div class="day empty"></div>`;
+  for(let d = 1; d <= daysInMonth; d++){
+    const ds = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const dayEvents = byDate.get(ds) || [];
+    html += `<div class="day${ds === todayStr ? " today" : ""}"><div class="num">${d}</div>` +
+      dayEvents.map(ev => {
+        const a = ARTIST_BY_ID[ev.artistId];
+        return `<button class="ev" data-event="${ev.id}"><b>${a.name}</b><span>${ev.city} · ${ev.time} 현지</span></button>`;
+      }).join("") + `</div>`;
+  }
+  $("calendarGrid").innerHTML = html;
+  bindEventButtons($("calendarGrid"));
+}
+
+function renderList(events){
+  $("eventList").innerHTML = events.length ? events.map(ev => {
+    const a = ARTIST_BY_ID[ev.artistId];
+    return `<button class="card" data-event="${ev.id}">
+      <h3>${ev.title}</h3>
+      <div class="meta"><span class="badge">${a.name}</span><span class="badge">${ev.country}</span>
+      ${ev.date} ${ev.time} 현지 (${ev.timezone}) · ${dualTimeLabel(ev)}<br>
+      ${ev.city} · ${ev.venue} · 예매처: ${ev.ticketSeller}</div>
+    </button>`;
+  }).join("") : `<div class="empty-msg">조건에 맞는 일정이 없습니다. 필터를 바꿔보세요.</div>`;
+  bindEventButtons($("eventList"));
+}
+
+function bindEventButtons(root){
+  root.querySelectorAll("[data-event]").forEach(btn => {
+    btn.addEventListener("click", () => openDetail(btn.dataset.event));
+  });
+}
+
+function saleLabel(iso){
+  if(!iso) return "미정";
+  const d = new Date(iso);
+  return `${formatInZone(d, "Asia/Seoul")} 한국시간 (${iso})`;
+}
+
+function openDetail(id){
+  const ev = EVENTS.find(e => e.id === id);
+  if(!ev) return;
+  detailEvent = ev;
+  const a = ARTIST_BY_ID[ev.artistId];
+  $("detailTitle").textContent = ev.title;
+  $("detailBadges").innerHTML =
+    `<span class="badge">${a.name} (${a.ko})</span><span class="badge">${ev.country}</span><span class="badge">${ev.source}</span>`;
+  const rows = [
+    ["공연 일시", `${ev.date} ${ev.time} 현지시간 (${ev.timezone})`],
+    ["한국시간", formatInZone(eventInstant(ev), "Asia/Seoul")],
+    ["도시·국가", `${ev.city}, ${ev.country}`],
+    ["공연장", ev.venue],
+    ["선예매", saleLabel(ev.presaleAt)],
+    ["일반예매", saleLabel(ev.generalSaleAt)],
+    ["예매처", ev.ticketSeller],
+    ["데이터 출처", ev.sourceUrl ? `${ev.source} (${ev.sourceUrl})` : ev.source]
+  ];
+  $("detailBody").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  const dlg = $("detailDialog");
+  if(typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open", "");
+}
+
+function downloadIcs(events, filename){
+  const blob = new Blob([buildIcs(events)], {type: "text/calendar;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function render(){
+  renderArtists();
+  const events = currentFiltered();
+  $("resultCount").textContent = `${events.length}건`;
+  $("calendarView").hidden = view !== "calendar";
+  $("listView").hidden = view !== "list";
+  $("viewCalendar").setAttribute("aria-pressed", String(view === "calendar"));
+  $("viewList").setAttribute("aria-pressed", String(view === "list"));
+  if(view === "calendar") renderCalendar(events); else renderList(events);
+}
+
+function init(){
+  const countries = [...new Map(EVENTS.map(e => [e.countryCode, e.country])).entries()]
+    .sort((a, b) => a[1].localeCompare(b[1], "ko"));
+  $("countryFilter").innerHTML = `<option value="">전체 국가</option>` +
+    countries.map(([code, name]) => `<option value="${code}">${name}</option>`).join("");
+  $("search").addEventListener("input", render);
+  $("countryFilter").addEventListener("change", render);
+  $("followOnly").addEventListener("change", render);
+  $("viewCalendar").addEventListener("click", () => { view = "calendar"; render(); });
+  $("viewList").addEventListener("click", () => { view = "list"; render(); });
+  $("prevMonth").addEventListener("click", () => {
+    cursor.m--; if(cursor.m < 0){ cursor.m = 11; cursor.y--; } render();
+  });
+  $("nextMonth").addEventListener("click", () => {
+    cursor.m++; if(cursor.m > 11){ cursor.m = 0; cursor.y++; } render();
+  });
+  $("exportIcs").addEventListener("click", () => {
+    const events = follows.size ? EVENTS.filter(e => follows.has(e.artistId)) : EVENTS;
+    downloadIcs(filterEvents(events, {}), "kpop-concert-calendar.ics");
+  });
+  $("detailClose").addEventListener("click", () => $("detailDialog").close());
+  $("detailExport").addEventListener("click", () => {
+    if(detailEvent) downloadIcs([detailEvent], `${detailEvent.id}.ics`);
+  });
+  render();
+}
+init();
+</script>
+</body>
+</html>
