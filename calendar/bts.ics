@@ -1,0 +1,106 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:BTS 공연 일정
+BEGIN:VEVENT
+UID:curated-bts-japan-1@biasconcert.com
+DTSTAMP:20261216T142250Z
+DTSTART:20270327T080000Z
+DTEND:20270327T110000Z
+SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
+LOCATION:Daiwa House PREMIST DOME (삿포로돔)\, 삿포로\, 일본
+DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse 
+ 공지 참조)\n데이터 출처: 공식 공지 큐레이션 (Weverse)\n
+ https://weverse.io/bts/notice/41770?hl=ko
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-bts-japan-2@biasconcert.com
+DTSTAMP:20261216T142250Z
+DTSTART:20270328T070000Z
+DTEND:20270328T100000Z
+SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
+LOCATION:Daiwa House PREMIST DOME (삿포로돔)\, 삿포로\, 일본
+DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse 
+ 공지 참조)\n데이터 출처: 공식 공지 큐레이션 (Weverse)\n
+ https://weverse.io/bts/notice/41770?hl=ko
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-bts-japan-3@biasconcert.com
+DTSTAMP:20261216T142250Z
+DTSTART:20270408T090000Z
+DTEND:20270408T120000Z
+SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
+LOCATION:MUFG STADIUM (일본국립경기장)\, 도쿄\, 일본
+DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse 
+ 공지 참조)\n데이터 출처: 공식 공지 큐레이션 (Weverse)\n
+ https://weverse.io/bts/notice/41770?hl=ko
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-bts-japan-4@biasconcert.com
+DTSTAMP:20261216T142250Z
+DTSTART:20270410T090000Z
+DTEND:20270410T120000Z
+SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
+LOCATION:MUFG STADIUM (일본국립경기장)\, 도쿄\, 일본
+DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse 
+ 공지 참조)\n데이터 출처: 공식 공지 큐레이션 (Weverse)\n
+ https://weverse.io/bts/notice/41770?hl=ko
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-bts-japan-5@biasconcert.com
+DTSTAMP:20261216T142250Z
+DTSTART:20270411T090000Z
+DTEND:20270411T120000Z
+SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
+LOCATION:MUFG STADIUM (일본국립경기장)\, 도쿄\, 일본
+DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse 
+ 공지 참조)\n데이터 출처: 공식 공지 큐레이션 (Weverse)\n
+ https://weverse.io/bts/notice/41770?hl=ko
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-bts-japan-6@biasconcert.com
+DTSTAMP:20261216T142250Z
+DTSTART:20270424T090000Z
+DTEND:20270424T120000Z
+SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
+LOCATION:MUFG STADIUM (일본국립경기장)\, 도쿄\, 일본
+DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse 
+ 공지 참조)\n데이터 출처: 공식 공지 큐레이션 (Weverse)\n
+ https://weverse.io/bts/notice/41770?hl=ko
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-bts-japan-7@biasconcert.com
+DTSTAMP:20261216T142250Z
+DTSTART:20270425T090000Z
+DTEND:20270425T120000Z
+SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
+LOCATION:MUFG STADIUM (일본국립경기장)\, 도쿄\, 일본
+DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse 
+ 공지 참조)\n데이터 출처: 공식 공지 큐레이션 (Weverse)\n
+ https://weverse.io/bts/notice/41770?hl=ko
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-bts-japan-8@biasconcert.com
+DTSTAMP:20261216T142250Z
+DTSTART:20270427T090000Z
+DTEND:20270427T120000Z
+SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
+LOCATION:MUFG STADIUM (일본국립경기장)\, 도쿄\, 일본
+DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse 
+ 공지 참조)\n데이터 출처: 공식 공지 큐레이션 (Weverse)\n
+ https://weverse.io/bts/notice/41770?hl=ko
+END:VEVENT
+BEGIN:VEVENT
+UID:curated-bts-japan-9@biasconcert.com
+DTSTAMP:20261216T142250Z
+DTSTART:20270428T070000Z
+DTEND:20270428T100000Z
+SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
+LOCATION:MUFG STADIUM (일본국립경기장)\, 도쿄\, 일본
+DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse 
+ 공지 참조)\n데이터 출처: 공식 공지 큐레이션 (Weverse)\n
+ https://weverse.io/bts/notice/41770?hl=ko
+END:VEVENT
+END:VCALENDAR

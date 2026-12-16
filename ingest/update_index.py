@@ -6,6 +6,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 events = json.loads((ROOT / "data/roster_events_kopis.json").read_text())
+curated_path = ROOT / "data/curated_events.json"
+if curated_path.exists():
+    events += json.loads(curated_path.read_text())
+events.sort(key=lambda e: (e["date"], e["time"]))
 block = "const EVENTS = [\n" + "\n".join(
     "  " + json.dumps(e, ensure_ascii=False) + "," for e in events).rstrip(",") + "\n];"
 html = (ROOT / "index.html").read_text()

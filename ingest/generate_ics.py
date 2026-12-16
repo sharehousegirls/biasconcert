@@ -65,6 +65,10 @@ def build(events, cal_name):
 
 def main():
     events = json.loads((ROOT / "data/roster_events_kopis.json").read_text())
+    curated_path = ROOT / "data/curated_events.json"
+    if curated_path.exists():
+        events += json.loads(curated_path.read_text())
+    events.sort(key=lambda e: (e["date"], e["time"]))
     out = ROOT / "calendar"
     out.mkdir(exist_ok=True)
     (out / "all.ics").write_text(build(events, "K-pop 공연 일정"), newline="")
