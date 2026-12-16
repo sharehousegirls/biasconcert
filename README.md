@@ -82,3 +82,15 @@ python3 -m unittest discover -s tests -v    # 수집 파서·키 부재 동작 5
 2. 국내 티켓 오픈 일정 데이터 확보 방식 검증 (병목)
 3. 수집 결과를 내장 데이터와 교체하고 출처 표기 유지
 4. 사용자 재검증 → 등록 승인 후에만 등록/게시
+
+## GitHub Actions 자동 수집
+
+매일 06:00 KST에 `.github/workflows/collect-kopis.yml`이 KOPIS에서 로스터 공연을 수집해
+`data/roster_events_kopis.json`과 `index.html`을 갱신하고 커밋한다.
+
+필요한 설정 (저장소 관리자 1회):
+1. 저장소 Settings > Secrets and variables > Actions에 `KOPIS_API_KEY` 시크릿 등록
+   (KOPIS 인증키. 코드·커밋에 키를 넣지 않는다)
+2. Actions 탭에서 워크플로 활성화, 필요하면 "Run workflow"로 수동 실행해 확인
+
+로컬 실행: `python3 ingest/kopis_roster.py && python3 ingest/update_index.py`
