@@ -175,3 +175,75 @@
 - 차별점은 여러 예매처에 흩어진 일정을 가수 기준으로 통합하고
   선예매·일반예매 오픈을 놓치지 않게 하는 것이다.
 - 가격대별 점수는 시장 평균가 기준으로 1차 검증에서 평가한다.
+
+## 9. 확장 설계 방향 (2026-12-17 검토 반영)
+
+외부 기획안을 검토해 채택/보류/기각을 나눴다. 채택 항목만 설계에 반영한다.
+
+### 채택
+
+- **티켓팅 일정 우선**: 선예매/일반예매 오픈을 공연 일정과 별도 이벤트로
+  캘린더에 등록하고 오픈 10분 전 알림을 붙인다. 메모에 공식 예매처
+  직링크와 공연장 정보를 넣는다. (핵심 차별점)
+- **지역 프리셋 필터**: 대한민국 전체 / 수도권 / 비수도권 거점 /
+  아시아 근거리 원정(일본·대만·홍콩) / 월드투어 전체.
+  월드투어 전체 일정으로 캘린더가 도배되는 것을 막는다.
+- **사실 정보만 저장**: 공연명·일시·공연장·도시·국가·공식 예매 링크만
+  저장한다. 예매처 소개글·후기는 복제하지 않는다.
+- **이미지 원천 차단**: 포스터는 파싱 직후 폐기, 서버에 저장·노출 금지.
+  아티스트 이미지는 공식 API CDN URL 참조만 허용한다.
+- **크롤링 매너**: robots.txt 준수, 요청 간 지연, 대상 서버 부하 금지.
+- **시간 저장 원칙**: UTC 기준 시각과 현지 타임존(IANA)을 함께 저장한다.
+- **출처 표기**: 국내 데이터는
+  "자료제공: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr)" 표기.
+- **Google Calendar 최소 권한**: 전체 캘린더 권한을 요청하지 않는다.
+  전용 서브 캘린더용 `calendar.app.created` 스코프만 사용하고,
+  연동 해제 시 Refresh Token을 즉시 영구 삭제한다.
+  단, Google 앱 검증(verification) 절차와 비용을 먼저 확인한 뒤 착수한다.
+  그 전까지는 .ics 파일/구독 방식으로 제공한다.
+- **Schema.org JSON-LD 파싱**: 아티스트 공식 /tour 페이지와 공연장
+  페이지의 MusicEvent 구조화 데이터를 큐레이션 보조 수집원으로 쓴다.
+- **동기화 매핑 테이블**: 사용자별 캘린더 이벤트 ID를 매핑해
+  일정 변경·취소 시 수정/삭제할 수 있게 한다.
+
+### 보류 (조건 확인 후 결정)
+
+- **Spotify Artist ID를 마스터 키로**: 아티스트 식별 통합에는 좋지만
+  외부 서비스 의존과 K-pop 별칭(한/영/일) 매칭 문제가 있다.
+  내부 artist_id를 PK로 유지하고 spotify_id는 유니크 보조 키로 둔다.
+  Spotify 팔로우 목록 연동은 가입 전환 효과가 확인되면 추가한다.
+- **JamBase API**: 무료 티어는 비상업용, 상업용은 월 $600 수준이라
+  수익화 전에는 쓰지 않는다. Ticketmaster/SeatGeek 승인 결과를 먼저 본다.
+- **국내 3대 예매처 티켓오픈 공지 수집**: 예매 오픈 시간 보완에
+  가장 가치가 크지만, 각 사 약관과 robots.txt 확인이 선행돼야 한다.
+  스크래핑이 막히면 공식 공지 큐레이션으로 대체한다.
+- **AI 포스터/공지 파싱 제보**: 사각지대 보완 가치는 있으나
+  허위 제보 검수, 이미지 폐기 보장, 운영 비용 설계가 먼저다.
+  후보 수집(RSS) + 공식 검증 구조가 자리 잡은 뒤 검토한다.
+- **어필리에이트 피드**: 수익화 단계에서 검토. 초기에는 넣지 않는다.
+
+### 기각 / 후순위
+
+- 셋리스트 예습 플레이리스트, 동행 매칭: 핵심 가치(티켓팅 일정)와
+  거리가 멀고 운영 부담이 커서 MVP 범위에서 제외한다.
+
+### DB 스키마 초안 (PostgreSQL/Supabase, 서버 도입 시)
+
+- `users`: id, google_refresh_token_encrypted, google_sub_calendar_id,
+  region_preset, created_at
+- `artists`: artist_id PK, spotify_id UNIQUE NULL, name_en, name_ko,
+  aliases JSONB, image_url, external_url
+- `user_follows`: (user_id, artist_id) PK, ticket_open_alert bool,
+  region_override
+- `concerts`: concert_id PK, artist_id FK,
+  source_type (KOPIS|TICKETMASTER|SEATGEEK|CURATION|JSON_LD|AI_OCR),
+  external_event_id, event_type (CONCERT|TICKET_OPEN_PRE|TICKET_OPEN_GEN),
+  title, venue_name, city, country_code, start_datetime_utc,
+  local_timezone, ticket_url, status (SCHEDULED|CANCELLED|POSTPONED),
+  source_attribution, created_at, updated_at,
+  UNIQUE(source_type, external_event_id, event_type)
+- `user_calendar_sync`: sync_id PK, user_id FK, concert_id FK,
+  google_event_id, synced_at
+
+주의: 서로 다른 소스가 같은 공연을 중복 수집할 수 있으므로
+(artist_id, date, city) 기준 중복 병합 규칙을 별도로 둔다.
