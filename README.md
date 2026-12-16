@@ -87,7 +87,7 @@ python3 -m unittest discover -s tests -v    # 수집 파서·키 부재 동작 5
 `data/roster_events_kopis.json`과 `index.html`을 갱신하고 커밋한다.
 
 필요한 설정 (저장소 관리자 1회):
-1. 저장소 Settings > Secrets and variables > Actions에 `KOPIS_API_KEY` 시크릿 등록
+1. 저장소 Settings > Secrets and variables > Actions에 `KOPIS` 시크릿 등록
    (KOPIS 인증키. 코드·커밋에 키를 넣지 않는다)
 2. Actions 탭에서 워크플로 활성화, 필요하면 "Run workflow"로 수동 실행해 확인
 

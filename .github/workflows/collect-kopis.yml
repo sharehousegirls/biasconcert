@@ -19,7 +19,7 @@ jobs:
           python-version: "3.12"
       - name: Collect roster concerts from KOPIS
         env:
-          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
+          KOPIS_API_KEY: ${{ secrets.KOPIS }}
         run: python3 ingest/kopis_roster.py
       - name: Monitor curation candidates (SE Asia / Japan)
         run: python3 ingest/curation_monitor.py
