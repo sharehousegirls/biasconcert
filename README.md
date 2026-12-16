@@ -1,4 +1,4 @@
-# K-pop 공연 일정 캘린더 — MVP 프로토타입 v0.1
+# BiasConcert — K-pop 공연 일정 캘린더 v0.2
 
 개인플랜 아이디어 1. K-pop 아티스트의 대한민국 내 공연과 세계공연(월드투어)을
 아티스트별로 팔로우하고, 월간 캘린더/목록으로 보고, 내 캘린더 파일(.ics)로
@@ -11,27 +11,25 @@
 - 또는 로컬 서버: `python3 -m http.server 8000` 후 `http://localhost:8000`
 - 팔로우 상태는 브라우저 `localStorage`(`kpop-calendar-follows-v1`)에 저장된다.
 
-## 데이터: 예시 데이터 안내 (중요)
+## 데이터: KOPIS 실데이터 (v0.2)
 
-현재 화면의 일정 20건은 **전부 가상의 예시 데이터**다. 실제 공연 일정이 아니며
-예매처 이름도 예시다. UI 상단 배너와 각 일정 제목·출처에 그렇게 표시했다.
-필터·캘린더·시간대 변환·iCal 생성을 실제로 검증할 수 있도록 한국/일본/미국/
-유럽/동남아/호주 등 여러 나라, 선예매·일반예매 일정을 포함해 구성했다.
+화면의 일정은 KOPIS(공연예술통합전산망) OpenAPI에서 수집한 **실제 공연 일정**이다.
+로스터 24팀 중 향후 약 3개월 안에 KOPIS에 등록된 공연만 표시되며(2026-12-16 기준
+5개 공연·12회차), 매일 GitHub Actions가 자동 갱신한다. 해외 공연은 Ticketmaster
+연동 후 추가 예정이고, 예매 오픈 일시는 KOPIS에 없어 아직 표시되지 않는다.
 
-데이터는 별도 `events.json`이 아니라 `index.html`에 내장했다. 이유: 파일 하나로
-열어도 동작하게 하기 위해서다. 수집 스크립트 출력(JSON)을 같은 스키마로 맞춰
-뒀으므로, 실데이터 연동 시 내장 배열을 교체하거나 fetch로 바꾸면 된다.
+데이터는 `data/roster_events_kopis.json`에 저장하고 `ingest/update_index.py`가
+`index.html`에 내장한다. 파일 하나로 열어도 동작하게 하기 위해서다.
 
 ### 이벤트 스키마
 
 ```json
 {
-  "id": "ex-001", "artistId": "bts", "title": "...",
+  "id": "kopis-PF308489-1", "artistId": "stray-kids", "title": "...",
   "date": "2027-03-13", "time": "19:00", "timezone": "Asia/Seoul",
   "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "...",
-  "presaleAt": "2026-12-22T20:00:00+09:00",
-  "generalSaleAt": "2026-12-24T20:00:00+09:00",
-  "ticketSeller": "...", "source": "예시 데이터", "sourceUrl": null
+  "presaleAt": null, "generalSaleAt": null,
+  "ticketSeller": "놀유니버스", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "https://..."
 }
 ```
 
