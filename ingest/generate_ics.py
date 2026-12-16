@@ -54,6 +54,20 @@ def build(events, cal_name):
                 f"데이터 출처: {ev['source']}"]
         if ev.get("sourceUrl"):
             desc.append(ev["sourceUrl"])
+        for kind, at in [("선예매 오픈", ev.get("presaleAt")),
+                         ("일반예매 오픈", ev.get("generalSaleAt"))]:
+            if not at:
+                continue
+            open_dt = datetime.fromisoformat(at)
+            lines += ["BEGIN:VEVENT",
+                      f"UID:{ev['id']}-{'pre' if kind.startswith('선') else 'gen'}@biasconcert.com",
+                      f"DTSTAMP:{stamp}", f"DTSTART:{fmt(open_dt)}",
+                      f"DTEND:{fmt(open_dt + timedelta(minutes=30))}",
+                      f"SUMMARY:{esc('[티켓팅] ' + kind + ' - ' + ev['title'])}",
+                      f"DESCRIPTION:{esc(chr(10).join(desc))}",
+                      "BEGIN:VALARM", "ACTION:DISPLAY",
+                      f"DESCRIPTION:{esc(kind + ' 10분 전')}",
+                      "TRIGGER:-PT10M", "END:VALARM", "END:VEVENT"]
         lines += ["BEGIN:VEVENT", f"UID:{ev['id']}@biasconcert.com",
                   f"DTSTAMP:{stamp}", f"DTSTART:{fmt(start)}", f"DTEND:{fmt(end)}",
                   f"SUMMARY:{esc(ev['title'])}",

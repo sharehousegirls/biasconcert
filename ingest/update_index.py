@@ -9,7 +9,15 @@ events = json.loads((ROOT / "data/roster_events_kopis.json").read_text())
 curated_path = ROOT / "data/curated_events.json"
 if curated_path.exists():
     events += json.loads(curated_path.read_text())
-events.sort(key=lambda e: (e["date"], e["time"]))
+# 소스 간 중복 병합: 같은 아티스트·날짜·도시는 예매 정보가 더 많은 쪽을 남긴다
+def richness(e):
+    return sum(1 for k in ("presaleAt", "generalSaleAt", "sourceUrl") if e.get(k))
+merged = {}
+for e in events:
+    key = (e["artistId"], e["date"], e["city"])
+    if key not in merged or richness(e) > richness(merged[key]):
+        merged[key] = e
+events = sorted(merged.values(), key=lambda e: (e["date"], e["time"]))
 block = "const EVENTS = [\n" + "\n".join(
     "  " + json.dumps(e, ensure_ascii=False) + "," for e in events).rstrip(",") + "\n];"
 html = (ROOT / "index.html").read_text()

@@ -82,5 +82,14 @@ check("KOPIS 출처 문구 포함", ics.includes("KOPIS 공연예술통합전산
 check("CRLF 줄바꿈", ics.includes("\r\n"));
 check("75자 초과 줄 없음 (폴딩)", ics.split("\r\n").every(l => l.length <= 75));
 
+console.log("[지역 프리셋]");
+check("대한민국 전체는 KR만", filterEvents(EVENTS, {regionPreset: "kr"})
+  .every(e => e.countryCode === "KR"));
+check("수도권은 서울/경기/인천만", filterEvents(EVENTS, {regionPreset: "capital"})
+  .every(e => ["서울","경기","인천"].some(c => e.city.includes(c))));
+check("아시아 근거리 원정은 JP/TW/HK만", filterEvents(EVENTS, {regionPreset: "asia-near"})
+  .every(e => ["JP","TW","HK"].includes(e.countryCode)));
+check("월드투어 전체 = 전체", filterEvents(EVENTS, {regionPreset: "world"}).length === EVENTS.length);
+
 console.log(`\n결과: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

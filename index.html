@@ -100,6 +100,15 @@
       <label>국가
         <select id="countryFilter" aria-label="국가 필터"></select>
       </label>
+      <label>지역 프리셋
+        <select id="regionPreset" aria-label="지역 프리셋">
+          <option value="world">월드투어 전체</option>
+          <option value="kr">대한민국 전체</option>
+          <option value="capital">수도권 (서울/경기/인천)</option>
+          <option value="hubs">비수도권 거점 (대구/부산 등)</option>
+          <option value="asia-near">아시아 근거리 원정 (일본/대만/홍콩)</option>
+        </select>
+      </label>
       <label><input type="checkbox" id="followOnly"> 팔로우한 아티스트만</label>
       <span class="count" id="resultCount"></span>
     </div>
@@ -128,7 +137,7 @@
 
   <footer>
     데이터 출처 계획: 국내 공연은 KOPIS(공연예술통합전산망) OpenAPI, 해외 공연은 Ticketmaster Discovery API.
-    현재 화면의 일정은 KOPIS 실데이터이며, 출처는 KOPIS 공연예술통합전산망입니다.
+    자료제공: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 큐레이션 일정은 공식 공지를 검증해 등록했습니다.
   </footer>
 </div>
 
@@ -217,9 +226,21 @@ function eventMatchesQuery(ev, query){
   return q.split(/\s+/).every(tok => hay.includes(tok));
 }
 
+const REGION_PRESETS = {
+  "world": () => true,
+  "kr": ev => ev.countryCode === "KR",
+  "capital": ev => ev.countryCode === "KR" &&
+    ["서울", "경기", "인천"].some(c => ev.city.includes(c)),
+  "hubs": ev => ev.countryCode === "KR" &&
+    !["서울", "경기", "인천"].some(c => ev.city.includes(c)),
+  "asia-near": ev => ["JP", "TW", "HK"].includes(ev.countryCode),
+};
 function filterEvents(events, opts){
-  const {query = "", countryCode = "", followOnly = false, follows = new Set()} = opts || {};
+  const {query = "", countryCode = "", followOnly = false,
+         follows = new Set(), regionPreset = "world"} = opts || {};
+  const inRegion = REGION_PRESETS[regionPreset] || REGION_PRESETS.world;
   return events
+    .filter(inRegion)
     .filter(ev => !countryCode || ev.countryCode === countryCode)
     .filter(ev => !followOnly || follows.has(ev.artistId))
     .filter(ev => eventMatchesQuery(ev, query))
@@ -349,6 +370,7 @@ function currentFiltered(){
   return filterEvents(EVENTS, {
     query: $("search").value,
     countryCode: $("countryFilter").value,
+    regionPreset: $("regionPreset").value,
     followOnly: $("followOnly").checked,
     follows
   });
@@ -467,6 +489,7 @@ function init(){
     countries.map(([code, name]) => `<option value="${code}">${name}</option>`).join("");
   $("search").addEventListener("input", render);
   $("countryFilter").addEventListener("change", render);
+  $("regionPreset").addEventListener("change", render);
   $("followOnly").addEventListener("change", render);
   $("viewCalendar").addEventListener("click", () => { view = "calendar"; render(); });
   $("viewList").addEventListener("click", () => { view = "list"; render(); });
