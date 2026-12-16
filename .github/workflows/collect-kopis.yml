@@ -23,6 +23,8 @@ jobs:
         run: python3 ingest/kopis_roster.py
       - name: Monitor curation candidates (SE Asia / Japan)
         run: python3 ingest/curation_monitor.py
+      - name: Generate calendar (.ics) files
+        run: python3 ingest/generate_ics.py
       - name: Embed events into index.html
         run: python3 ingest/update_index.py
       - name: Run tests
@@ -31,7 +33,7 @@ jobs:
         run: |
           git config user.name "biasconcert-bot"
           git config user.email "contact@biasconcert.com"
-          git add data/roster_events_kopis.json data/curation_candidates.json data/curation_state.json index.html
+          git add data/roster_events_kopis.json data/curation_candidates.json data/curation_state.json calendar index.html
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

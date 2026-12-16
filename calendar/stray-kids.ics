@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Stray Kids 공연 일정
+BEGIN:VEVENT
+UID:kopis-PF308489-1@biasconcert.com
+DTSTAMP:20261216T141949Z
+DTSTART:20270101T090000Z
+DTEND:20270101T120000Z
+SUMMARY:Stray Kids World Tour: RUN IT SEOUL SPECIAL
+LOCATION:고척스카이돔\, 서울\, 대한민국
+DESCRIPTION:아티스트: Stray Kids\n예매처: 놀유니버스\n데이
+ 터 출처: KOPIS 공연예술통합전산망\nhttp://ticket.interpark.c
+ om/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016788
+END:VEVENT
+BEGIN:VEVENT
+UID:kopis-PF308489-2@biasconcert.com
+DTSTAMP:20261216T141949Z
+DTSTART:20270102T080000Z
+DTEND:20270102T110000Z
+SUMMARY:Stray Kids World Tour: RUN IT SEOUL SPECIAL
+LOCATION:고척스카이돔\, 서울\, 대한민국
+DESCRIPTION:아티스트: Stray Kids\n예매처: 놀유니버스\n데이
+ 터 출처: KOPIS 공연예술통합전산망\nhttp://ticket.interpark.c
+ om/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016788
+END:VEVENT
+END:VCALENDAR

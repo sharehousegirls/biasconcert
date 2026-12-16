@@ -70,6 +70,9 @@
     input[type="search"]{min-width:140px}
     .detail dl{grid-template-columns:92px 1fr}
   }
+  .ics-link { display:inline-block; padding:8px 14px; margin:2px 4px 2px 0;
+    border-radius:999px; background:#6c5ce7; color:#fff; text-decoration:none;
+    font-size:14px; }
 </style>
 </head>
 <body>
@@ -103,9 +106,9 @@
     <div class="controls" style="margin-top:12px">
       <button id="viewCalendar" aria-pressed="true">월간 캘린더</button>
       <button id="viewList" aria-pressed="false">목록</button>
-      <button id="exportIcs" class="primary">팔로우 일정 .ics 내보내기</button>
+      <span id="icsLinks"></span>
     </div>
-    <p class="hint">내보내기는 팔로우한 아티스트의 일정만 담습니다. 팔로우가 없으면 전체 일정을 담습니다.</p>
+    <p class="hint">캘린더 파일(.ics) 링크를 누르면 폰 캘린더에 일정을 추가할 수 있습니다. 팔로우한 아티스트별 링크도 함께 표시됩니다.</p>
   </section>
 
   <section aria-labelledby="h-schedule">
@@ -426,8 +429,19 @@ function downloadIcs(events, filename){
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+function renderIcsLinks(){
+  const withEvents = [...new Set(EVENTS.map(e => e.artistId))];
+  const mine = [...follows].filter(id => withEvents.includes(id));
+  const link = (href, label) =>
+    `<a class="ics-link" href="${href}">${label}</a>`;
+  $("icsLinks").innerHTML =
+    link("calendar/all.ics", "전체 일정 캘린더 추가 (.ics)") +
+    mine.map(id => link(`calendar/${id}.ics`,
+      `${ARTIST_BY_ID[id].name}만 추가`)).join(" ");
+}
 function render(){
   renderArtists();
+  renderIcsLinks();
   const events = currentFiltered();
   $("resultCount").textContent = `${events.length}건`;
   $("calendarView").hidden = view !== "calendar";
@@ -453,10 +467,7 @@ function init(){
   $("nextMonth").addEventListener("click", () => {
     cursor.m++; if(cursor.m > 11){ cursor.m = 0; cursor.y++; } render();
   });
-  $("exportIcs").addEventListener("click", () => {
-    const events = follows.size ? EVENTS.filter(e => follows.has(e.artistId)) : EVENTS;
-    downloadIcs(filterEvents(events, {}), "kpop-concert-calendar.ics");
-  });
+
   $("detailClose").addEventListener("click", () => $("detailDialog").close());
   $("detailExport").addEventListener("click", () => {
     if(detailEvent) downloadIcs([detailEvent], `${detailEvent.id}.ics`);

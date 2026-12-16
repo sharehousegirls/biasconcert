@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""이벤트 JSON에서 정적 .ics 파일(전체 + 아티스트별)을 만든다.
+
+폰 브라우저에서 blob 다운로드는 미리보기가 안 열리는 경우가 많아,
+서버에 올려둔 .ics 링크를 눌러 캘린더에 추가하는 방식으로 제공한다.
+"""
+import json
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+ARTIST_NAMES = {
+    "bts": "BTS", "seventeen": "SEVENTEEN", "stray-kids": "Stray Kids",
+    "enhypen": "ENHYPEN", "txt": "TXT", "nct": "NCT", "exo": "EXO",
+    "ateez": "ATEEZ", "riize": "RIIZE", "boynextdoor": "BOYNEXTDOOR",
+    "zerobaseone": "ZEROBASEONE", "treasure": "TREASURE", "andteam": "&TEAM",
+    "blackpink": "BLACKPINK", "twice": "TWICE", "ive": "IVE", "aespa": "aespa",
+    "le-sserafim": "LE SSERAFIM", "itzy": "ITZY", "gidle": "(G)I-DLE",
+    "illit": "ILLIT", "babymonster": "BABYMONSTER", "iu": "IU",
+    "gdragon": "G-DRAGON",
+}
+
+
+def esc(s):
+    return str(s).replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def fold(line):
+    out = []
+    while len(line.encode()) > 73:
+        cut = 73
+        while len(line[:cut].encode()) > 73:
+            cut -= 1
+        out.append(line[:cut])
+        line = " " + line[cut:]
+    out.append(line)
+    return out
+
+
+def build(events, cal_name):
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0",
+             "PRODID:-//biasconcert//kpop-concert-calendar//KO",
+             "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+             f"X-WR-CALNAME:{esc(cal_name)}"]
+    for ev in events:
+        start = datetime.fromisoformat(f"{ev['date']}T{ev['time']}:00").replace(
+            tzinfo=ZoneInfo(ev["timezone"]))
+        end = start + timedelta(hours=3)
+        fmt = lambda d: d.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        desc = [f"아티스트: {ARTIST_NAMES.get(ev['artistId'], ev['artistId'])}",
+                f"예매처: {ev['ticketSeller']}",
+                f"데이터 출처: {ev['source']}"]
+        if ev.get("sourceUrl"):
+            desc.append(ev["sourceUrl"])
+        lines += ["BEGIN:VEVENT", f"UID:{ev['id']}@biasconcert.com",
+                  f"DTSTAMP:{stamp}", f"DTSTART:{fmt(start)}", f"DTEND:{fmt(end)}",
+                  f"SUMMARY:{esc(ev['title'])}",
+                  f"LOCATION:{esc(ev['venue'] + ', ' + ev['city'] + ', ' + ev['country'])}",
+                  f"DESCRIPTION:{esc(chr(10).join(desc))}", "END:VEVENT"]
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(l for line in lines for l in fold(line)) + "\r\n"
+
+
+def main():
+    events = json.loads((ROOT / "data/roster_events_kopis.json").read_text())
+    out = ROOT / "calendar"
+    out.mkdir(exist_ok=True)
+    (out / "all.ics").write_text(build(events, "K-pop 공연 일정"), newline="")
+    by_artist = {}
+    for ev in events:
+        by_artist.setdefault(ev["artistId"], []).append(ev)
+    for artist_id, evs in by_artist.items():
+        name = ARTIST_NAMES.get(artist_id, artist_id)
+        (out / f"{artist_id}.ics").write_text(
+            build(evs, f"{name} 공연 일정"), newline="")
+    print(f"calendar/all.ics ({len(events)}건) + 아티스트별 {len(by_artist)}개 생성")
+
+
+if __name__ == "__main__":
+    main()

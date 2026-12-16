@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:EXO 공연 일정
+BEGIN:VEVENT
+UID:kopis-PF307656-1@biasconcert.com
+DTSTAMP:20261216T141949Z
+DTSTART:20270108T100000Z
+DTEND:20270108T130000Z
+SUMMARY:EXO-KASE Fancon Tour: SILENT CITY [서울]
+LOCATION:고려대학교 화정체육관\, 서울\, 대한민국
+DESCRIPTION:아티스트: EXO\n예매처: 멜론티켓\n데이터 출처:
+  KOPIS 공연예술통합전산망\nhttps://ticket.melon.com/performance
+ /index.htm?prodId=214310
+END:VEVENT
+BEGIN:VEVENT
+UID:kopis-PF307656-2@biasconcert.com
+DTSTAMP:20261216T141949Z
+DTSTART:20270109T090000Z
+DTEND:20270109T120000Z
+SUMMARY:EXO-KASE Fancon Tour: SILENT CITY [서울]
+LOCATION:고려대학교 화정체육관\, 서울\, 대한민국
+DESCRIPTION:아티스트: EXO\n예매처: 멜론티켓\n데이터 출처:
+  KOPIS 공연예술통합전산망\nhttps://ticket.melon.com/performance
+ /index.htm?prodId=214310
+END:VEVENT
+BEGIN:VEVENT
+UID:kopis-PF307656-3@biasconcert.com
+DTSTAMP:20261216T141949Z
+DTSTART:20270110T080000Z
+DTEND:20270110T110000Z
+SUMMARY:EXO-KASE Fancon Tour: SILENT CITY [서울]
+LOCATION:고려대학교 화정체육관\, 서울\, 대한민국
+DESCRIPTION:아티스트: EXO\n예매처: 멜론티켓\n데이터 출처:
+  KOPIS 공연예술통합전산망\nhttps://ticket.melon.com/performance
+ /index.htm?prodId=214310
+END:VEVENT
+END:VCALENDAR
