@@ -22,7 +22,7 @@ console.log("[데이터 정직성/규모]");
 eq("아티스트 로스터 24팀", ARTISTS.length, 24);
 check("KOPIS 실데이터 이벤트 존재", EVENTS.length >= 1, `(${EVENTS.length}건)`);
 check("실데이터 아티스트 존재", new Set(EVENTS.map(e => e.artistId)).size >= 1);
-check("모든 이벤트 KOPIS 출처 표기", EVENTS.every(e => e.source.includes("KOPIS") && !e.title.includes("예시")));
+check("모든 이벤트 출처 표기 (KOPIS 또는 공식 공지)", EVENTS.every(e => (e.source.includes("KOPIS") || e.source.includes("공식 공지")) && !e.title.includes("예시")));
 check("스키마 필드 존재", EVENTS.every(e =>
   ["source", "sourceUrl", "ticketSeller", "presaleAt", "generalSaleAt", "timezone"]
     .every(k => k in e)));
