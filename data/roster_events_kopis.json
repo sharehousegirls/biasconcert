@@ -2,6 +2,7 @@
  {
   "id": "kopis-PF302861-1",
   "artistId": "le-sserafim",
+  "kind": "concert",
   "title": "LE SSERAFIM TOUR: PUREFLOW [오사카]",
   "date": "2026-12-19",
   "time": "17:00",
@@ -19,6 +20,7 @@
  {
   "id": "kopis-PF302861-2",
   "artistId": "le-sserafim",
+  "kind": "concert",
   "title": "LE SSERAFIM TOUR: PUREFLOW [오사카]",
   "date": "2026-12-20",
   "time": "16:00",
@@ -36,6 +38,7 @@
  {
   "id": "kopis-PF308489-1",
   "artistId": "stray-kids",
+  "kind": "concert",
   "title": "Stray Kids World Tour: RUN IT SEOUL SPECIAL",
   "date": "2027-01-01",
   "time": "18:00",
@@ -53,6 +56,7 @@
  {
   "id": "kopis-PF308489-2",
   "artistId": "stray-kids",
+  "kind": "concert",
   "title": "Stray Kids World Tour: RUN IT SEOUL SPECIAL",
   "date": "2027-01-02",
   "time": "17:00",
@@ -70,6 +74,7 @@
  {
   "id": "kopis-PF307656-1",
   "artistId": "exo",
+  "kind": "concert",
   "title": "EXO-KASE Fancon Tour: SILENT CITY [서울]",
   "date": "2027-01-08",
   "time": "19:00",
@@ -87,6 +92,7 @@
  {
   "id": "kopis-PF307656-2",
   "artistId": "exo",
+  "kind": "concert",
   "title": "EXO-KASE Fancon Tour: SILENT CITY [서울]",
   "date": "2027-01-09",
   "time": "18:00",
@@ -104,6 +110,7 @@
  {
   "id": "kopis-PF307656-3",
   "artistId": "exo",
+  "kind": "concert",
   "title": "EXO-KASE Fancon Tour: SILENT CITY [서울]",
   "date": "2027-01-10",
   "time": "17:00",
@@ -121,6 +128,7 @@
  {
   "id": "kopis-PF305189-1",
   "artistId": "nct",
+  "kind": "concert",
   "title": "NCT WISH 2nd CONCERT TOUR INTO THE WISH: Face Our WISH [서울]",
   "date": "2027-01-15",
   "time": "18:00",
@@ -138,6 +146,7 @@
  {
   "id": "kopis-PF305189-2",
   "artistId": "nct",
+  "kind": "concert",
   "title": "NCT WISH 2nd CONCERT TOUR INTO THE WISH: Face Our WISH [서울]",
   "date": "2027-01-16",
   "time": "17:00",
@@ -155,6 +164,7 @@
  {
   "id": "kopis-PF308031-1",
   "artistId": "ateez",
+  "kind": "concert",
   "title": "ATEEZ WORLD TOUR: ZERO TO ALL [인천]",
   "date": "2027-01-22",
   "time": "19:00",
@@ -172,6 +182,7 @@
  {
   "id": "kopis-PF308031-2",
   "artistId": "ateez",
+  "kind": "concert",
   "title": "ATEEZ WORLD TOUR: ZERO TO ALL [인천]",
   "date": "2027-01-23",
   "time": "17:00",
@@ -189,6 +200,7 @@
  {
   "id": "kopis-PF308031-3",
   "artistId": "ateez",
+  "kind": "concert",
   "title": "ATEEZ WORLD TOUR: ZERO TO ALL [인천]",
   "date": "2027-01-24",
   "time": "16:00",
@@ -202,5 +214,59 @@
   "ticketSeller": "놀유니버스",
   "source": "KOPIS 공연예술통합전산망",
   "sourceUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015983"
+ },
+ {
+  "id": "kopis-PF309127-1",
+  "artistId": "ive",
+  "kind": "concert",
+  "title": "IVE WORLD TOUR: SHOW WHAT I AM (앵콜)",
+  "date": "2027-01-29",
+  "time": "19:30",
+  "timezone": "Asia/Seoul",
+  "city": "서울",
+  "country": "대한민국",
+  "countryCode": "KR",
+  "venue": "올림픽공원",
+  "presaleAt": null,
+  "generalSaleAt": null,
+  "ticketSeller": "멜론티켓",
+  "source": "KOPIS 공연예술통합전산망",
+  "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214368"
+ },
+ {
+  "id": "kopis-PF309127-2",
+  "artistId": "ive",
+  "kind": "concert",
+  "title": "IVE WORLD TOUR: SHOW WHAT I AM (앵콜)",
+  "date": "2027-01-30",
+  "time": "18:00",
+  "timezone": "Asia/Seoul",
+  "city": "서울",
+  "country": "대한민국",
+  "countryCode": "KR",
+  "venue": "올림픽공원",
+  "presaleAt": null,
+  "generalSaleAt": null,
+  "ticketSeller": "멜론티켓",
+  "source": "KOPIS 공연예술통합전산망",
+  "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214368"
+ },
+ {
+  "id": "kopis-PF309127-3",
+  "artistId": "ive",
+  "kind": "concert",
+  "title": "IVE WORLD TOUR: SHOW WHAT I AM (앵콜)",
+  "date": "2027-01-31",
+  "time": "16:00",
+  "timezone": "Asia/Seoul",
+  "city": "서울",
+  "country": "대한민국",
+  "countryCode": "KR",
+  "venue": "올림픽공원",
+  "presaleAt": null,
+  "generalSaleAt": null,
+  "ticketSeller": "멜론티켓",
+  "source": "KOPIS 공연예술통합전산망",
+  "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214368"
  }
 ]
