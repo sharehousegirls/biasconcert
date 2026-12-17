@@ -9,7 +9,9 @@ const core = html.split("/* CORE START */")[1].split("/* CORE END */")[0];
 const api = new Function(core + `
   return {ARTISTS, EVENTS, ARTIST_BY_ID, toggleFollow, filterEvents,
           zonedTimeToUtc, formatInZone, dualTimeLabel, buildIcs, eventInstant};`)();
-const {ARTISTS, EVENTS, toggleFollow, filterEvents, zonedTimeToUtc, dualTimeLabel, buildIcs} = api;
+// 끝난 공연은 실데이터에서 사라지므로 로직 검증은 고정 데이터로 한다.
+const EVENTS = JSON.parse(readFileSync(join(here, "fixture_events.json"), "utf8"));
+const {ARTISTS, toggleFollow, filterEvents, zonedTimeToUtc, dualTimeLabel, buildIcs} = api;
 
 let passed = 0, failed = 0;
 function check(name, cond, extra = "") {
