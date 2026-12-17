@@ -52,16 +52,36 @@ AREA_CITY = {"서울특별시": ("서울", "대한민국", "KR", "Asia/Seoul"),
              "경기도": ("경기", "대한민국", "KR", "Asia/Seoul")}
 
 
+def _alias_in(alias, text):
+    if alias.isascii():
+        return re.search(r"(?<![A-Za-z])" + re.escape(alias) + r"(?![A-Za-z])", text, re.I)
+    # 한글 별칭은 앞뒤에 한글이 붙으면 다른 단어다 (선라이즈, 엑소시스트)
+    return re.search(r"(?<![가-힣])" + re.escape(alias) + r"(?![가-힣])", text)
+
+
+def match_artists(title):
+    """공연명에 나오는 로스터 아티스트 전부 (합동 공연 대응)."""
+    return [artist_id for artist_id, aliases in ALIASES.items()
+            if any(_alias_in(a, title) for a in aliases)]
+
+
 def match_artist(title):
-    for artist_id, aliases in ALIASES.items():
-        for a in aliases:
-            if a.isascii():
-                if re.search(r"(?<![A-Za-z])" + re.escape(a) + r"(?![A-Za-z])", title, re.I):
-                    return artist_id
-            # 한글 별칭은 앞뒤에 한글이 붙으면 다른 단어다 (선라이즈, 엑소시스트)
-            elif re.search(r"(?<![가-힣])" + re.escape(a) + r"(?![가-힣])", title):
-                return artist_id
-    return None
+    found = match_artists(title)
+    return found[0] if found else None
+
+
+TRIBUTE_RE = re.compile(r"트리뷰트|헌정|커버|(?<![A-Za-z])(tribute|cover)(?![A-Za-z])", re.I)
+SUSPECT_RE = re.compile(r"재즈|7080|트로트|디너쇼|내한|(?<![A-Za-z])jazz(?![A-Za-z])", re.I)
+
+
+def classify(artist_id, title, cast):
+    """'concert' | 'tribute' | 'review'. 출연진에 본인이 있으면 헌정 공연도 정상 일정."""
+    in_cast = any(_alias_in(a, cast or "") for a in ALIASES[artist_id])
+    if TRIBUTE_RE.search(title):
+        return "concert" if in_cast else "tribute"
+    if SUSPECT_RE.search(title):
+        return "review"  # 이름만 같은 다른 팀일 수 있어 자동 등록하지 않는다
+    return "concert"
 
 
 def fetch_listings(days):
@@ -114,15 +134,51 @@ def fetch_detail(mt20id):
     return {}
 
 
+# HOL 시간을 적용할 공휴일. 2028년 전에 갱신 필요.
+KR_HOLIDAYS = set("""
+2026-12-25 2027-01-01 2027-02-06 2027-02-07 2027-02-08 2027-02-09 2027-03-01
+2027-05-05 2027-05-13 2027-06-06 2027-08-15 2027-08-16 2027-09-14 2027-09-15
+2027-09-16 2027-10-03 2027-10-04 2027-10-09 2027-10-11 2027-12-25 2027-12-27
+""".split())
+
+
 def parse_times(dtguidance):
-    """'금요일(19:00), 토요일(18:00)' -> {4:'19:00', 5:'18:00'}, HOL은 공휴일용."""
+    """'화요일 ~ 금요일(20:00), 토요일(14:00,19:00)' -> {1:['20:00'], ..., 5:['14:00','19:00']}"""
     times = {}
-    for part in dtguidance.split(","):
-        m = re.search(r"([월화수목금토일]요일|HOL)\((\d{1,2}:\d{2})\)", part.strip())
-        if m:
-            key = "HOL" if m.group(1) == "HOL" else WEEKDAY_KO.index(m.group(1))
-            times[key] = m.group(2)
+    day = r"(?:[월화수목금토일]요일|HOL)"
+    for m in re.finditer(rf"({day}(?:\s*[~,·]\s*{day})*)\s*\(([^)]*)\)", dtguidance):
+        clock = [f"{int(h):02d}:{mi}" for h, mi in re.findall(r"(\d{1,2}):(\d{2})", m.group(2))]
+        if not clock:
+            continue
+        keys = []
+        for chunk in re.split(r"[,·]", m.group(1)):
+            names = re.findall(day, chunk)
+            idx = ["HOL" if n == "HOL" else WEEKDAY_KO.index(n) for n in names]
+            if "~" in chunk and len(idx) == 2 and "HOL" not in idx:
+                a, b = idx
+                keys += [(a + k) % 7 for k in range((b - a) % 7 + 1)]
+            else:
+                keys += idx
+        for k in keys:
+            times[k] = sorted(set(times.get(k, []) + clock))
     return times
+
+
+def expand_shows(d0, d1, times):
+    """(날짜, 시간) 회차 목록. 시간을 모르면 None, 시간표에 없는 요일은 만들지 않는다."""
+    shows, d = [], d0
+    while d <= d1:
+        if not times:
+            shows.append((d, None))
+        else:
+            slot = times.get(d.weekday())
+            if d.isoformat() in KR_HOLIDAYS and "HOL" in times:
+                slot = times["HOL"]
+            shows += [(d, t) for t in slot or []]
+        d += timedelta(days=1)
+    if times and not shows:  # 시간표와 기간이 안 맞으면 공연을 잃지 말고 시간 미정으로
+        return expand_shows(d0, d1, {})
+    return shows
 
 
 def main():
@@ -131,12 +187,12 @@ def main():
     args = ap.parse_args()
 
     listings = fetch_listings(args.days)
-    matched = [(match_artist(i["prfnm"]), i) for i in listings]
+    matched = [(match_artists(i["prfnm"]), i) for i in listings]
     matched = [(a, i) for a, i in matched if a]
     print(f"대중음악 {len(listings)}건 중 로스터 매칭 {len(matched)}개 공연")
 
-    events = []
-    for artist_id, item in matched:
+    events, review = [], []
+    for artist_ids, item in matched:
         detail = fetch_detail(item["mt20id"])
         times = parse_times(detail.get("dtguidance", ""))
         seller = detail["relates"][0]["relatenm"] if detail.get("relates") else "미정"
@@ -150,29 +206,37 @@ def main():
                 item["area"], (item["area"], "대한민국", "KR", "Asia/Seoul"))
         d0 = date.fromisoformat(item["prfpdfrom"].replace(".", "-"))
         d1 = date.fromisoformat(item["prfpdto"].replace(".", "-"))
-        n = 0
-        d = d0
-        while d <= d1:
-            n += 1
+        shows = expand_shows(d0, d1, times)
+        for k, artist_id in enumerate(artist_ids):
+          kind = classify(artist_id, item["prfnm"], detail.get("prfcast", ""))
+          if kind == "review":
+            review.append({"artistId": artist_id, "mt20id": item["mt20id"],
+                           "title": item["prfnm"], "prfcast": detail.get("prfcast", ""),
+                           "reason": "이름만 같은 다른 팀 가능성"})
+            continue
+          suffix = "" if k == 0 else f"-{artist_id}"
+          for n, (d, t) in enumerate(shows, 1):
             events.append({
-                "id": f"kopis-{item['mt20id']}-{n}", "artistId": artist_id,
+                "id": f"kopis-{item['mt20id']}-{n}{suffix}", "artistId": artist_id,
+                "kind": kind,
                 "title": item["prfnm"], "date": d.isoformat(),
-                "time": times.get(d.weekday()) or times.get("HOL") or "19:00",
+                "time": t,
                 "timezone": tz, "city": city, "country": country,
                 "countryCode": cc, "venue": venue,
                 "presaleAt": None, "generalSaleAt": None,
                 "ticketSeller": seller, "source": "KOPIS 공연예술통합전산망",
                 "sourceUrl": url,
             })
-            d += timedelta(days=1)
 
-    events.sort(key=lambda e: (e["date"], e["time"]))
+    events.sort(key=lambda e: (e["date"], e["time"] or ""))
+    (ROOT / "data" / "roster_review.json").write_text(
+        json.dumps(review, ensure_ascii=False, indent=1))
     out = ROOT / "data" / "roster_events_kopis.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(events, ensure_ascii=False, indent=1))
     print(f"회차 이벤트 {len(events)}건 -> {out}")
     for e in events:
-        print(e["date"], e["time"], e["title"], "|", e["venue"])
+        print(e["date"], e["time"] or "시간 미정", e["title"], "|", e["venue"])
 
 
 if __name__ == "__main__":

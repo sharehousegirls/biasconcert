@@ -109,5 +109,45 @@ class RosterMatchTest(unittest.TestCase):
                 self.assertEqual(self.match(t), want)
 
 
+class RosterLogicTest(unittest.TestCase):
+    def setUp(self):
+        import kopis_roster
+        self.k = kopis_roster
+
+    def test_two_shows_a_day(self):
+        self.assertEqual(self.k.parse_times("토요일(14:00,19:00)"), {5: ["14:00", "19:00"]})
+
+    def test_weekday_range(self):
+        self.assertEqual(self.k.parse_times("화요일 ~ 목요일(20:00), 일요일(17:00)"),
+                         {1: ["20:00"], 2: ["20:00"], 3: ["20:00"], 6: ["17:00"]})
+
+    def test_unknown_time_is_not_invented(self):
+        from datetime import date
+        self.assertEqual(self.k.expand_shows(date(2027, 1, 9), date(2027, 1, 9), {}),
+                         [(date(2027, 1, 9), None)])
+
+    def test_no_show_on_unlisted_weekday(self):
+        from datetime import date
+        got = self.k.expand_shows(date(2027, 1, 8), date(2027, 1, 10), {4: ["20:00"], 6: ["17:00"]})
+        self.assertEqual(got, [(date(2027, 1, 8), "20:00"), (date(2027, 1, 10), "17:00")])
+
+    def test_holiday_time(self):
+        from datetime import date
+        got = self.k.expand_shows(date(2027, 1, 1), date(2027, 1, 2), {"HOL": ["18:00"], 5: ["17:00"]})
+        self.assertEqual(got, [(date(2027, 1, 1), "18:00"), (date(2027, 1, 2), "17:00")])
+
+    def test_joint_concert(self):
+        self.assertEqual(set(self.k.match_artists("ATEEZ x RIIZE 합동 콘서트")), {"ateez", "riize"})
+
+    def test_classify(self):
+        c = self.k.classify
+        self.assertEqual(c("bts", "BTS 트리뷰트 콘서트", "밴드 A"), "tribute")
+        self.assertEqual(c("exo", "EXO 커버댄스 페스티벌", ""), "tribute")
+        self.assertEqual(c("iu", "아이유 헌정 무대", "아이유"), "concert")
+        self.assertEqual(c("treasure", "TREASURE 재즈 밴드 내한공연", ""), "review")
+        self.assertEqual(c("treasure", "트레저 7080 콘서트", ""), "review")
+        self.assertEqual(c("bts", "BTS WORLD TOUR", ""), "concert")
+
+
 if __name__ == "__main__":
     unittest.main()

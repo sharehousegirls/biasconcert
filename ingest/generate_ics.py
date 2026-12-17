@@ -45,10 +45,15 @@ def build(events, cal_name):
              "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
              f"X-WR-CALNAME:{esc(cal_name)}"]
     for ev in events:
-        start = datetime.fromisoformat(f"{ev['date']}T{ev['time']}:00").replace(
-            tzinfo=ZoneInfo(ev["timezone"]))
-        end = start + timedelta(hours=3)
         fmt = lambda d: d.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+        if ev["time"]:
+            start = datetime.fromisoformat(f"{ev['date']}T{ev['time']}:00").replace(
+                tzinfo=ZoneInfo(ev["timezone"]))
+            when = [f"DTSTART:{fmt(start)}", f"DTEND:{fmt(start + timedelta(hours=3))}"]
+        else:  # 시간 미정은 종일 일정
+            day = datetime.fromisoformat(ev["date"])
+            when = [f"DTSTART;VALUE=DATE:{day:%Y%m%d}",
+                    f"DTEND;VALUE=DATE:{day + timedelta(days=1):%Y%m%d}"]
         desc = [f"아티스트: {ARTIST_NAMES.get(ev['artistId'], ev['artistId'])}",
                 f"예매처: {ev['ticketSeller']}",
                 f"데이터 출처: {ev['source']}"]
@@ -69,7 +74,7 @@ def build(events, cal_name):
                       f"DESCRIPTION:{esc(kind + ' 10분 전')}",
                       "TRIGGER:-PT10M", "END:VALARM", "END:VEVENT"]
         lines += ["BEGIN:VEVENT", f"UID:{ev['id']}@biasconcert.com",
-                  f"DTSTAMP:{stamp}", f"DTSTART:{fmt(start)}", f"DTEND:{fmt(end)}",
+                  f"DTSTAMP:{stamp}", *when,
                   f"SUMMARY:{esc(ev['title'])}",
                   f"LOCATION:{esc(ev['venue'] + ', ' + ev['city'] + ', ' + ev['country'])}",
                   f"DESCRIPTION:{esc(chr(10).join(desc))}", "END:VEVENT"]
@@ -82,10 +87,14 @@ def main():
     curated_path = ROOT / "data/curated_events.json"
     if curated_path.exists():
         events += json.loads(curated_path.read_text())
-    events.sort(key=lambda e: (e["date"], e["time"]))
+    events = [e for e in events if e.get("kind") != "tribute"]
+    events.sort(key=lambda e: (e["date"], e["time"] or ""))
     out = ROOT / "calendar"
     out.mkdir(exist_ok=True)
-    (out / "all.ics").write_text(build(events, "K-pop 공연 일정"), newline="")
+    unique = {}  # 합동 공연은 전체 캘린더에 한 번만
+    for ev in events:
+        unique.setdefault((ev["title"], ev["date"], ev["time"], ev["venue"]), ev)
+    (out / "all.ics").write_text(build(list(unique.values()), "K-pop 공연 일정"), newline="")
     by_artist = {}
     for ev in events:
         by_artist.setdefault(ev["artistId"], []).append(ev)

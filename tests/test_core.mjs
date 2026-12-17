@@ -89,7 +89,7 @@ check("수도권은 서울/경기/인천만", filterEvents(EVENTS, {regionPreset
   .every(e => ["서울","경기","인천"].some(c => e.city.includes(c))));
 check("아시아 근거리 원정은 JP/TW/HK만", filterEvents(EVENTS, {regionPreset: "asia-near"})
   .every(e => ["JP","TW","HK"].includes(e.countryCode)));
-check("월드투어 전체 = 전체", filterEvents(EVENTS, {regionPreset: "world"}).length === EVENTS.length);
+check("월드투어 전체 = 전체", filterEvents(EVENTS, {regionPreset: "world", showTribute: true}).length === EVENTS.length);
 
 console.log(`\n결과: ${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

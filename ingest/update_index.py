@@ -14,10 +14,10 @@ def richness(e):
     return sum(1 for k in ("presaleAt", "generalSaleAt", "sourceUrl") if e.get(k))
 merged = {}
 for e in events:
-    key = (e["artistId"], e["date"], e["city"])
+    key = (e["artistId"], e["date"], e["time"], e["city"])
     if key not in merged or richness(e) > richness(merged[key]):
         merged[key] = e
-events = sorted(merged.values(), key=lambda e: (e["date"], e["time"]))
+events = sorted(merged.values(), key=lambda e: (e["date"], e["time"] or ""))
 block = "const EVENTS = [\n" + "\n".join(
     "  " + json.dumps(e, ensure_ascii=False) + "," for e in events).rstrip(",") + "\n];"
 html = (ROOT / "index.html").read_text()

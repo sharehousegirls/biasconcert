@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "biasconcert-bot"
           git config user.email "contact@biasconcert.com"
-          git add data/roster_events_kopis.json data/curation_candidates.json data/curation_state.json calendar index.html
+          git add data/roster_events_kopis.json data/curation_candidates.json data/curation_state.json data/roster_review.json calendar index.html
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

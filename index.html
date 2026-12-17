@@ -110,6 +110,7 @@
         </select>
       </label>
       <label><input type="checkbox" id="followOnly"> 팔로우한 아티스트만</label>
+      <label><input type="checkbox" id="showTribute"> 헌정·커버 공연 보기</label>
       <span class="count" id="resultCount"></span>
     </div>
     <div class="controls" style="margin-top:12px">
@@ -236,16 +237,17 @@ const REGION_PRESETS = {
   "asia-near": ev => ["JP", "TW", "HK"].includes(ev.countryCode),
 };
 function filterEvents(events, opts){
-  const {query = "", countryCode = "", followOnly = false,
+  const {query = "", countryCode = "", followOnly = false, showTribute = false,
          follows = new Set(), regionPreset = "world"} = opts || {};
   const inRegion = REGION_PRESETS[regionPreset] || REGION_PRESETS.world;
   return events
     .filter(inRegion)
+    .filter(ev => showTribute || ev.kind !== "tribute")
     .filter(ev => !countryCode || ev.countryCode === countryCode)
     .filter(ev => !followOnly || follows.has(ev.artistId))
     .filter(ev => eventMatchesQuery(ev, query))
     .slice()
-    .sort((x, y) => (x.date + x.time).localeCompare(y.date + y.time));
+    .sort((x, y) => (x.date + (x.time || "")).localeCompare(y.date + (y.time || "")));
 }
 
 /* 현지 벽시계(date+time, timezone)를 UTC 순간으로 변환. Intl 오프셋을 반복 보정한다. */
@@ -273,6 +275,7 @@ function formatInZone(instant, timeZone){
 function eventInstant(ev){ return zonedTimeToUtc(ev.date, ev.time, ev.timezone); }
 
 function dualTimeLabel(ev){
+  if(!ev.time) return "시간 미정";
   const instant = eventInstant(ev);
   const local = formatInZone(instant, ev.timezone);
   if(ev.timezone === "Asia/Seoul") return `한국시간 ${local}`;
@@ -303,12 +306,19 @@ function buildIcs(events, now){
     "X-WR-CALNAME:K-pop 공연 일정"];
   for(const ev of events){
     const a = ARTIST_BY_ID[ev.artistId];
-    const start = eventInstant(ev);
-    const end = new Date(start.getTime() + 3 * 60 * 60 * 1000);
+    let when, timeLines;
+    if(ev.time){
+      const start = eventInstant(ev);
+      when = [`DTSTART:${icsUtc(start)}`, `DTEND:${icsUtc(new Date(start.getTime() + 3 * 60 * 60 * 1000))}`];
+      timeLines = [`공연 현지시간: ${ev.date} ${ev.time} (${ev.timezone})`, `한국시간: ${formatInZone(start, "Asia/Seoul")}`];
+    } else {
+      const next = new Date(Date.parse(ev.date + "T00:00:00Z") + 86400000).toISOString().slice(0, 10);
+      when = [`DTSTART;VALUE=DATE:${ev.date.replace(/-/g, "")}`, `DTEND;VALUE=DATE:${next.replace(/-/g, "")}`];
+      timeLines = ["공연 시간: 미정"];
+    }
     const desc = [
       `아티스트: ${a ? a.name : ev.artistId}`,
-      `공연 현지시간: ${ev.date} ${ev.time} (${ev.timezone})`,
-      `한국시간: ${formatInZone(start, "Asia/Seoul")}`,
+      ...timeLines,
       ev.presaleAt ? `선예매: ${ev.presaleAt}` : null,
       ev.generalSaleAt ? `일반예매: ${ev.generalSaleAt}` : null,
       `예매처: ${ev.ticketSeller}`,
@@ -318,8 +328,7 @@ function buildIcs(events, now){
     lines.push("BEGIN:VEVENT",
       `UID:${ev.id}@kpop-concert-calendar.local`,
       `DTSTAMP:${stamp}`,
-      `DTSTART:${icsUtc(start)}`,
-      `DTEND:${icsUtc(end)}`,
+      ...when,
       `SUMMARY:${icsEscape(ev.title)}`,
       `LOCATION:${icsEscape(`${ev.venue}, ${ev.city}, ${ev.country}`)}`,
       `DESCRIPTION:${icsEscape(desc)}`,
@@ -372,6 +381,7 @@ function currentFiltered(){
     countryCode: $("countryFilter").value,
     regionPreset: $("regionPreset").value,
     followOnly: $("followOnly").checked,
+    showTribute: $("showTribute").checked,
     follows
   });
 }
@@ -396,7 +406,7 @@ function renderCalendar(events){
     html += `<div class="day${ds === todayStr ? " today" : ""}"><div class="num">${d}</div>` +
       dayEvents.map(ev => {
         const a = ARTIST_BY_ID[ev.artistId];
-        return `<button class="ev" data-event="${ev.id}"><b>${a.name}</b><span>${ev.city} · ${ev.time} 현지</span></button>`;
+        return `<button class="ev" data-event="${ev.id}"><b>${ev.kind === "tribute" ? "[헌정·커버] " : ""}${a.name}</b><span>${ev.city} · ${ev.time ? ev.time + " 현지" : "시간 미정"}</span></button>`;
       }).join("") + `</div>`;
   }
   $("calendarGrid").innerHTML = html;
@@ -407,9 +417,9 @@ function renderList(events){
   $("eventList").innerHTML = events.length ? events.map(ev => {
     const a = ARTIST_BY_ID[ev.artistId];
     return `<button class="card" data-event="${ev.id}">
-      <h3>${ev.title}</h3>
+      <h3>${ev.kind === "tribute" ? "[헌정·커버] " : ""}${ev.title}</h3>
       <div class="meta"><span class="badge">${a.name}</span><span class="badge">${ev.country}</span>
-      ${ev.date} ${ev.time} 현지 (${ev.timezone}) · ${dualTimeLabel(ev)}<br>
+      ${ev.date} ${ev.time ? `${ev.time} 현지 (${ev.timezone}) · ` : ""}${dualTimeLabel(ev)}<br>
       ${ev.city} · ${ev.venue} · 예매처: ${ev.ticketSeller}</div>
     </button>`;
   }).join("") : `<div class="empty-msg">조건에 맞는 일정이 없습니다. 필터를 바꿔보세요.</div>`;
@@ -437,8 +447,8 @@ function openDetail(id){
   $("detailBadges").innerHTML =
     `<span class="badge">${a.name} (${a.ko})</span><span class="badge">${ev.country}</span><span class="badge">${ev.source}</span>`;
   const rows = [
-    ["공연 일시", `${ev.date} ${ev.time} 현지시간 (${ev.timezone})`],
-    ["한국시간", formatInZone(eventInstant(ev), "Asia/Seoul")],
+    ["공연 일시", ev.time ? `${ev.date} ${ev.time} 현지시간 (${ev.timezone})` : `${ev.date} (시간 미정)`],
+    ["한국시간", ev.time ? formatInZone(eventInstant(ev), "Asia/Seoul") : "미정"],
     ["도시·국가", `${ev.city}, ${ev.country}`],
     ["공연장", ev.venue],
     ["선예매", saleLabel(ev.presaleAt)],
@@ -491,6 +501,7 @@ function init(){
   $("countryFilter").addEventListener("change", render);
   $("regionPreset").addEventListener("change", render);
   $("followOnly").addEventListener("change", render);
+  $("showTribute").addEventListener("change", render);
   $("viewCalendar").addEventListener("click", () => { view = "calendar"; render(); });
   $("viewList").addEventListener("click", () => { view = "list"; render(); });
   $("prevMonth").addEventListener("click", () => {
