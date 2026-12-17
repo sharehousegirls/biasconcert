@@ -39,8 +39,8 @@ ALIASES = {
     "treasure": ["TREASURE", "트레저"], "andteam": ["&TEAM", "앤팀"],
     "blackpink": ["BLACKPINK", "블랙핑크"], "twice": ["TWICE", "트와이스"],
     "ive": ["IVE", "아이브"], "aespa": ["aespa", "에스파"],
-    "le-sserafim": ["LE SSERAFIM", "르세라핌"], "itzy": ["ITZY", "있지"],
-    "gidle": ["(G)I-DLE", "아이들"], "illit": ["ILLIT", "아일릿"],
+    "le-sserafim": ["LE SSERAFIM", "르세라핌"], "itzy": ["ITZY"],  # "있지"는 일반 단어라 별칭에서 제외
+    "gidle": ["(G)I-DLE", "i-dle", "(여자)아이들", "여자아이들"],  # 단독 "아이들"은 일반 단어 "illit": ["ILLIT", "아일릿"],
     "babymonster": ["BABYMONSTER", "베이비몬스터"],
     "iu": ["아이유"], "gdragon": ["G-DRAGON", "지드래곤", "권지용"],
 }
@@ -58,7 +58,8 @@ def match_artist(title):
             if a.isascii():
                 if re.search(r"(?<![A-Za-z])" + re.escape(a) + r"(?![A-Za-z])", title, re.I):
                     return artist_id
-            elif a in title:
+            # 한글 별칭은 앞뒤에 한글이 붙으면 다른 단어다 (선라이즈, 엑소시스트)
+            elif re.search(r"(?<![가-힣])" + re.escape(a) + r"(?![가-힣])", title):
                 return artist_id
     return None
 

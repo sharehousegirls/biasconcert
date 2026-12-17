@@ -3,6 +3,7 @@
 import os
 import sys
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "ingest"))
 import kopis  # noqa: E402
@@ -79,6 +80,33 @@ class TicketmasterTest(unittest.TestCase):
         finally:
             if old is not None:
                 os.environ["TICKETMASTER_API_KEY"] = old
+
+
+class RosterMatchTest(unittest.TestCase):
+    """일반 단어와 겹치는 한글 별칭이 엉뚱한 공연을 잡지 않아야 한다."""
+
+    def match(self, title):
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ingest"))
+        import kopis_roster
+        return kopis_roster.match_artist(title)
+
+    def test_false_positives(self):
+        for t in ["아이들을 위한 크리스마스 콘서트", "아이들 크리스마스 콘서트",
+                  "그래도 봄은 있지 콘서트", "있지 않은 노래들",
+                  "선라이즈 페스티벌", "라이즈업 콘서트", "엑소시스트 OST 콘서트",
+                  "트레저헌터 키즈 콘서트", "아이브로우 콘서트", "에스파냐 음악의 밤"]:
+            with self.subTest(t):
+                self.assertIsNone(self.match(t))
+
+    def test_true_positives(self):
+        for t, want in [("(여자)아이들 콘서트 [서울]", "gidle"), ("i-dle WORLD TOUR", "gidle"),
+                        ("ITZY 3RD WORLD TOUR", "itzy"), ("라이즈 콘서트 [서울]", "riize"),
+                        ("RIIZE CONCERT TOUR", "riize"), ("엑소 콘서트", "exo"),
+                        ("EXO-KASE Fancon Tour", "exo"), ("트레저 콘서트 [대구]", "treasure"),
+                        ("아이브 월드투어", "ive"), ("에스파 콘서트", "aespa"),
+                        ("2027 아이유 콘서트", "iu"), ("NCT WISH 2nd CONCERT", "nct")]:
+            with self.subTest(t):
+                self.assertEqual(self.match(t), want)
 
 
 if __name__ == "__main__":
