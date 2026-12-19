@@ -350,5 +350,49 @@
   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1mdnZIaV9jeHNyem1CYnRveHZBYkRyb3lLOXhHeXVibm53dlc1OFVLZ0hKSXAzLVBURkpvYTV1ZXM2Mk55N3pqaHB3cjBpX3V4SGc?oc=5",
   "pubDate": "Thu, 17 Dec 2026 10:29:20 GMT",
   "source": "노컷뉴스"
+ },
+ {
+  "artistId": "bts",
+  "artist": "BTS",
+  "agency": "HYBE",
+  "detectedAt": "2026-12-19T00:03:39.874856+00:00",
+  "status": "검증 대기",
+  "title": "[잇슈 컬처] “BTS가 온다”…월드투어 공연에 싱가포르 ‘들썩’ - KBS 뉴스",
+  "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5YX1VuMWVRMDAwdG9Cakl5UzhmTnJZTkdDVDFxZUZ2QWxhNGY2T0V4a29tdlN5ZmxEeG1qS0ZDS0x3VkZKclRjYlZVYl9ZZ1NWSWFPWHkwa0Z3S2lSMHkwWkFJWTVnZw?oc=5",
+  "pubDate": "Thu, 17 Dec 2026 21:50:00 GMT",
+  "source": "KBS 뉴스"
+ },
+ {
+  "artistId": "bts",
+  "artist": "BTS",
+  "agency": "HYBE",
+  "detectedAt": "2026-12-19T00:03:39.874866+00:00",
+  "status": "검증 대기",
+  "title": "BTS, 8년 만에 싱가포르 콘서트…현지 관광 특수 기대 - 씬짜오베트남",
+  "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9LY25zTmd4ZjMzdHJ1azFBckFyNTJyeXZyakRfdGpzUUU5YzZpUHFEOF9BUjJ3VWtPbDlyZUZtRkhmQldkeW5hRA?oc=5",
+  "pubDate": "Fri, 18 Dec 2026 02:13:47 GMT",
+  "source": "씬짜오베트남"
+ },
+ {
+  "artistId": "nct",
+  "artist": "NCT",
+  "agency": "SM",
+  "detectedAt": "2026-12-19T00:03:51.778591+00:00",
+  "status": "검증 대기",
+  "title": "NCT 태용, 내년 아시아 7개 지역서 단독 콘서트 투어 - 세계문화신문",
+  "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1sOUZPT2M4TnpNNXZfZ3VvZWtDbTJwR2J2WWFyakFNcnZLcXZ6YlhRUEpFRGFfVDV2WHBmSXYtQ2ZfOVNDeHdrM2NpR2F3OHVmYjJvWEtWTUVMMmtMUUdpUHlQVGxfampKTTlDZTZrMy3SAXRBVV95cUxORGg4N0FZRlphdDBnRHFfZGd5TE1ZMmZBb3FJWVhpV0ZKOVotbkQ4MGJscmczRWw2dmZCc0JvTFo3VzlNakRIQWx0U0otN05MWEVMcFYzNU9aYlNLTU84eFhhWlV3RVh0akI5MTZHd3NKaWg3ZA?oc=5",
+  "pubDate": "Fri, 18 Dec 2026 00:00:00 GMT",
+  "source": "세계문화신문"
+ },
+ {
+  "artistId": "babymonster",
+  "artist": "BABYMONSTER",
+  "agency": "YG",
+  "detectedAt": "2026-12-19T00:04:27.581996+00:00",
+  "status": "검증 대기",
+  "title": "베이비몬스터, 브라질 상파울루 공연 2회 전석 매진...월드투어 열기 이어간다 - 뉴스브라이트",
+  "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1TNXpwbE81ZmYwZ1pzOTVtSzYyQzlNYWRIbVFJNkdtRko5ZlVrMjRjaHlxa3BZN2V3R09zSnJpRHA0R0JOM2o1dk1RQmhkcWFFalkxODNYM0dQQXBlRFlMdlloV29ncVJSVjQw?oc=5",
+  "pubDate": "Fri, 18 Dec 2026 04:17:46 GMT",
+  "source": "뉴스브라이트"
  }
 ]
