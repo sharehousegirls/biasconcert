@@ -559,5 +559,27 @@
   "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAtRFlYQ0VDSVpESkdjYTNoZmM5X2J5QnpNbTFFcVBJREVpZG1Dc2dQemxtUmNzRy13eXUza2tJU3I4bDBHZk5rTw?oc=5",
   "pubDate": "Thu, 24 Dec 2026 23:19:00 GMT",
   "source": "브레이크뉴스"
+ },
+ {
+  "artistId": "bts",
+  "artist": "BTS",
+  "agency": "HYBE",
+  "detectedAt": "2026-12-28T00:30:46.120186+00:00",
+  "status": "검증 대기",
+  "title": "인도네시아 자카르타서 열리는 BTS 콘서트 - 연합뉴스",
+  "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1WekxEd3loc0puX0hDWlhKNmIxYndyanphQjhKZFdiSGgxV2xaNTZPTVdQZlpzU1JjcTNmX2kzdXI0d1FwaXdGU0N6YUt4NU9PN3F4ZWtHRUZnaURYVXFXZkNkRjdDbXp0bUppb2tMU1FvSnd0Q3JxUA?oc=5",
+  "pubDate": "Sun, 27 Dec 2026 22:33:04 GMT",
+  "source": "연합뉴스"
+ },
+ {
+  "artistId": "bts",
+  "artist": "BTS",
+  "agency": "HYBE",
+  "detectedAt": "2026-12-28T00:30:46.120200+00:00",
+  "status": "검증 대기",
+  "title": "방탄소년단 ‘아리랑’ 자카르타 콘서트 티켓 교환 현장 북적… 질서 정연한 속 절차 순조로워 - 한인포스트",
+  "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBSZVdZbnUwTGl5N081LWJlSEtPcFlOUVhmbmVLS2NoLUItTjZjcjFEMTR4Vzl5alZLTlE2X3VjekQ2eEptOUJWOE9Ic3hudw?oc=5",
+  "pubDate": "Sat, 26 Dec 2026 01:01:44 GMT",
+  "source": "한인포스트"
  }
 ]
