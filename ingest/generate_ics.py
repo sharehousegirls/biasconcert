@@ -87,6 +87,9 @@ def main():
     curated_path = ROOT / "data/curated_events.json"
     if curated_path.exists():
         events += json.loads(curated_path.read_text())
+    tm_path = ROOT / "data/roster_events_ticketmaster.json"
+    if tm_path.exists():
+        events += json.loads(tm_path.read_text())
     events = [e for e in events if e.get("kind") != "tribute"]
     events.sort(key=lambda e: (e["date"], e["time"] or ""))
     out = ROOT / "calendar"

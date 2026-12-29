@@ -79,7 +79,7 @@ check("VCALENDAR 시작/끝", ics.startsWith("BEGIN:VCALENDAR") && ics.trimEnd()
 eq("VEVENT 개수 = 팔로우 일정 수", (ics.match(/BEGIN:VEVENT/g) || []).length, 3);
 check("DTSTART UTC 표기 (인천 19:00 KST)", ics.includes("DTSTART:20270122T100000Z"));
 check("DTSTART UTC 표기 (인천 일요일 16:00 KST)", ics.includes("DTSTART:20270124T070000Z"));
-check("UID 존재", ics.includes("UID:kopis-PF308031-1@kpop-concert-calendar.local"));
+check("UID 존재", ics.includes("UID:kopis-PF308031-1@biasconcert.com"));
 check("KOPIS 출처 문구 포함", ics.includes("KOPIS 공연예술통합전산망"));
 check("CRLF 줄바꿈", ics.includes("\r\n"));
 check("75자 초과 줄 없음 (폴딩)", ics.split("\r\n").every(l => l.length <= 75));

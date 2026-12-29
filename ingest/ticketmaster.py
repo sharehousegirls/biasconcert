@@ -20,6 +20,8 @@ import os
 import re
 import sys
 import urllib.parse
+import time
+import urllib.error
 import urllib.request
 
 BASE = "https://app.ticketmaster.com/discovery/v2/events.json"
@@ -89,8 +91,21 @@ def fetch_events(key: str, keyword: str, country: str | None, size: int) -> list
         params["countryCode"] = country
     url = f"{BASE}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"User-Agent": "kpop-concert-calendar/0.1"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        payload = json.loads(resp.read().decode("utf-8"))
+    last = None
+    for i in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                payload = json.loads(resp.read().decode("utf-8"))
+            break
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            code = getattr(e, "code", None)
+            if code is not None and code < 500 and code != 429:
+                raise
+            last = e
+            if i < 3:
+                time.sleep(2 ** i * 2)
+    else:
+        raise last
     return parse_payload(payload, keyword)
 
 
@@ -100,11 +115,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--all-roster", action="store_true", help="로스터 전체 키워드 순회")
     parser.add_argument("--country", default=None, help="국가코드 (예: US, GB, JP)")
     parser.add_argument("--size", type=int, default=50)
+    parser.add_argument("--if-key", action="store_true", help="키가 없으면 오류 대신 건너뛰고 0으로 종료 (워크플로용)")
     parser.add_argument("--out", default="-", help="출력 JSON 경로 (기본: 표준출력)")
     args = parser.parse_args(argv)
 
     key = os.environ.get("TICKETMASTER_API_KEY", "").strip()
     if not key:
+        if args.if_key:
+            print("TICKETMASTER_API_KEY 없음: 승인 대기 중이라 건너뜁니다.", file=sys.stderr)
+            return 0
         print("오류: 환경변수 TICKETMASTER_API_KEY가 없습니다. "
               "Ticketmaster Discovery API 키를 발급받아 환경변수로 넣어주세요. "
               "(이 스크립트는 키 발급/가입을 대신하지 않습니다.)", file=sys.stderr)

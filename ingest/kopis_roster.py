@@ -10,6 +10,8 @@ import json
 import re
 import subprocess
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
@@ -84,6 +86,22 @@ def classify(artist_id, title, cast):
     return "concert"
 
 
+def urlopen_retry(req, timeout=30, attempts=4):
+    """일시적 timeout/5xx는 지수 백오프로 재시도한다 (2026-12-29 timeout 실패 대응)."""
+    last = None
+    for i in range(attempts):
+        try:
+            return urllib.request.urlopen(req, timeout=timeout)
+        except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
+            code = getattr(e, "code", None)
+            if code is not None and code < 500:
+                raise
+            last = e
+            if i < attempts - 1:
+                time.sleep(2 ** i * 2)
+    raise last
+
+
 def fetch_listings(days):
     items, start = {}, date.today()
     end = start + timedelta(days=days)
@@ -116,7 +134,7 @@ def fetch_listings_direct(cur, nxt, page):
               "service": os.environ["KOPIS_API_KEY"]}
     url = "https://kopis.or.kr/openApi/restful/pblprfr?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": "biasconcert/0.2"})
-    root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+    root = ET.fromstring(urlopen_retry(req).read())
     return [{c.tag: (c.text or "").strip() for c in db} for db in root.iter("db")]
 
 
@@ -125,7 +143,7 @@ def fetch_detail(mt20id):
         f"https://kopis.or.kr/openApi/restful/pblprfr/{mt20id}",
         "custom.kopis", allowed_hosts=["kopis.or.kr"])
     req = urllib.request.Request(url, headers={"User-Agent": "kpop-concert-calendar/0.2"})
-    root = ET.fromstring(read_response_body(urllib.request.urlopen(req, timeout=30)))
+    root = ET.fromstring(read_response_body(urlopen_retry(req)))
     for db in root.iter("db"):
         d = {c.tag: (c.text or "").strip() for c in db}
         d["relates"] = [{c.tag: (c.text or "").strip() for c in r}
@@ -193,7 +211,11 @@ def main():
 
     events, review = [], []
     for artist_ids, item in matched:
-        detail = fetch_detail(item["mt20id"])
+        try:
+            detail = fetch_detail(item["mt20id"])
+        except Exception as e:  # 상세 1건 실패로 전체 수집이 죽지 않게
+            print(f"상세 조회 실패 건너뜀 {item['mt20id']}: {e}", file=sys.stderr)
+            continue
         times = parse_times(detail.get("dtguidance", ""))
         seller = detail["relates"][0]["relatenm"] if detail.get("relates") else "미정"
         url = detail["relates"][0]["relateurl"] if detail.get("relates") else None
@@ -233,6 +255,10 @@ def main():
         json.dumps(review, ensure_ascii=False, indent=1))
     out = ROOT / "data" / "roster_events_kopis.json"
     out.parent.mkdir(exist_ok=True)
+    if out.exists():  # 0건이면 낡은 정상 데이터를 지우지 않고 중단
+        old = json.loads(out.read_text())
+        if old and len(events) == 0:
+            raise SystemExit(f"수집 건수 급감({len(old)}->{len(events)}): 기존 데이터 보존하고 중단")
     out.write_text(json.dumps(events, ensure_ascii=False, indent=1))
     print(f"회차 이벤트 {len(events)}건 -> {out}")
     for e in events:

@@ -21,6 +21,10 @@ jobs:
         env:
           KOPIS_API_KEY: ${{ secrets.KOPIS }}
         run: python3 ingest/kopis_roster.py
+      - name: Collect overseas concerts from Ticketmaster (승인 전에는 건너뜀)
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+        run: python3 ingest/ticketmaster.py --all-roster --if-key --out data/roster_events_ticketmaster.json
       - name: Monitor curation candidates (SE Asia / Japan)
         run: python3 ingest/curation_monitor.py
       - name: Generate calendar (.ics) files
@@ -28,12 +32,15 @@ jobs:
       - name: Embed events into index.html
         run: python3 ingest/update_index.py
       - name: Run tests
-        run: node tests/test_core.mjs
+        run: |
+          node tests/test_core.mjs
+          python3 -m unittest discover -s tests
       - name: Commit if changed
         run: |
           git config user.name "biasconcert-bot"
           git config user.email "contact@biasconcert.com"
           git add data/roster_events_kopis.json data/curation_candidates.json data/curation_state.json data/roster_review.json calendar index.html
+          [ -f data/roster_events_ticketmaster.json ] && git add data/roster_events_ticketmaster.json || true
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

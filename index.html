@@ -83,8 +83,8 @@
   </header>
 
   <div class="banner" role="note">
-    <strong>실데이터 안내:</strong> 아래 일정은 KOPIS(공연예술통합전산망) OpenAPI에서 2026-12-16에 수집한 <strong>실제 공연 일정</strong>입니다.
-    팔로우 대상 24팀 중 향후 약 3개월 안에 KOPIS에 등록된 공연만 표시되며, 해외 공연은 Ticketmaster 연동 후 추가됩니다. 예매 오픈 일시는 KOPIS에 없어 아직 표시되지 않습니다.
+    <strong>실데이터 안내:</strong> 아래 일정은 KOPIS(공연예술통합전산망) OpenAPI로 매일 자동 수집하는 (이 화면 반영 2026-12-29) <strong>실제 공연 일정</strong>입니다.
+    팔로우 대상 24팀 중 향후 약 3개월 안에 KOPIS에 등록된 공연만 표시되며, 해외 공연은 공식 공지로 검증한 큐레이션만 표시됩니다. 북미·유럽은 Ticketmaster 승인 대기 중이라 아직 데이터가 없습니다(공연이 없다는 뜻이 아닙니다). 예매 오픈 일시는 출처에 없으면 "미정"으로 표시됩니다.
   </div>
 
   <section aria-labelledby="h-artists">
@@ -137,7 +137,7 @@
   </section>
 
   <footer>
-    데이터 출처 계획: 국내 공연은 KOPIS(공연예술통합전산망) OpenAPI, 해외 공연은 Ticketmaster Discovery API.
+    데이터 출처: 국내 공연은 KOPIS(공연예술통합전산망) OpenAPI, 해외 공연은 공식 공지 큐레이션. 북미·유럽 Ticketmaster 연동은 승인 대기 중입니다.
     자료제공: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 큐레이션 일정은 공식 공지를 검증해 등록했습니다.
   </footer>
 </div>
@@ -202,6 +202,7 @@ const EVENTS = [
   {"id": "kopis-PF309127-1", "artistId": "ive", "kind": "concert", "title": "IVE WORLD TOUR: SHOW WHAT I AM (앵콜)", "date": "2027-01-29", "time": "19:30", "timezone": "Asia/Seoul", "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "올림픽공원", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "멜론티켓", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214368"},
   {"id": "kopis-PF309127-2", "artistId": "ive", "kind": "concert", "title": "IVE WORLD TOUR: SHOW WHAT I AM (앵콜)", "date": "2027-01-30", "time": "18:00", "timezone": "Asia/Seoul", "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "올림픽공원", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "멜론티켓", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214368"},
   {"id": "kopis-PF309127-3", "artistId": "ive", "kind": "concert", "title": "IVE WORLD TOUR: SHOW WHAT I AM (앵콜)", "date": "2027-01-31", "time": "16:00", "timezone": "Asia/Seoul", "city": "서울", "country": "대한민국", "countryCode": "KR", "venue": "올림픽공원", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "멜론티켓", "source": "KOPIS 공연예술통합전산망", "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214368"},
+  {"id": "cur-bts-bulacan-20270316", "artistId": "bts", "title": "BTS WORLD TOUR 'ARIRANG' IN BULACAN", "date": "2027-03-16", "time": null, "timezone": "Asia/Manila", "city": "불라칸", "country": "필리핀", "countryCode": "PH", "venue": "Philippine Sports Stadium", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "Ticketmaster", "source": "BIGHIT MUSIC Weverse 공지", "sourceUrl": "https://weverse.io/bts/notice/36777"},
   {"id": "curated-bts-japan-1", "artistId": "bts", "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN", "date": "2027-03-27", "time": "17:00", "timezone": "Asia/Tokyo", "city": "삿포로", "country": "일본", "countryCode": "JP", "venue": "Daiwa House PREMIST DOME (삿포로돔)", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "팬클럽 추첨제 (Weverse 공지 참조)", "source": "공식 공지 큐레이션 (Weverse)", "sourceUrl": "https://weverse.io/bts/notice/41770?hl=ko"},
   {"id": "curated-bts-japan-2", "artistId": "bts", "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN", "date": "2027-03-28", "time": "16:00", "timezone": "Asia/Tokyo", "city": "삿포로", "country": "일본", "countryCode": "JP", "venue": "Daiwa House PREMIST DOME (삿포로돔)", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "팬클럽 추첨제 (Weverse 공지 참조)", "source": "공식 공지 큐레이션 (Weverse)", "sourceUrl": "https://weverse.io/bts/notice/41770?hl=ko"},
   {"id": "curated-bts-japan-3", "artistId": "bts", "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN", "date": "2027-04-08", "time": "18:00", "timezone": "Asia/Tokyo", "city": "도쿄", "country": "일본", "countryCode": "JP", "venue": "MUFG STADIUM (일본국립경기장)", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "팬클럽 추첨제 (Weverse 공지 참조)", "source": "공식 공지 큐레이션 (Weverse)", "sourceUrl": "https://weverse.io/bts/notice/41770?hl=ko"},
@@ -210,7 +211,11 @@ const EVENTS = [
   {"id": "curated-bts-japan-6", "artistId": "bts", "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN", "date": "2027-04-24", "time": "18:00", "timezone": "Asia/Tokyo", "city": "도쿄", "country": "일본", "countryCode": "JP", "venue": "MUFG STADIUM (일본국립경기장)", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "팬클럽 추첨제 (Weverse 공지 참조)", "source": "공식 공지 큐레이션 (Weverse)", "sourceUrl": "https://weverse.io/bts/notice/41770?hl=ko"},
   {"id": "curated-bts-japan-7", "artistId": "bts", "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN", "date": "2027-04-25", "time": "18:00", "timezone": "Asia/Tokyo", "city": "도쿄", "country": "일본", "countryCode": "JP", "venue": "MUFG STADIUM (일본국립경기장)", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "팬클럽 추첨제 (Weverse 공지 참조)", "source": "공식 공지 큐레이션 (Weverse)", "sourceUrl": "https://weverse.io/bts/notice/41770?hl=ko"},
   {"id": "curated-bts-japan-8", "artistId": "bts", "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN", "date": "2027-04-27", "time": "18:00", "timezone": "Asia/Tokyo", "city": "도쿄", "country": "일본", "countryCode": "JP", "venue": "MUFG STADIUM (일본국립경기장)", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "팬클럽 추첨제 (Weverse 공지 참조)", "source": "공식 공지 큐레이션 (Weverse)", "sourceUrl": "https://weverse.io/bts/notice/41770?hl=ko"},
-  {"id": "curated-bts-japan-9", "artistId": "bts", "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN", "date": "2027-04-28", "time": "16:00", "timezone": "Asia/Tokyo", "city": "도쿄", "country": "일본", "countryCode": "JP", "venue": "MUFG STADIUM (일본국립경기장)", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "팬클럽 추첨제 (Weverse 공지 참조)", "source": "공식 공지 큐레이션 (Weverse)", "sourceUrl": "https://weverse.io/bts/notice/41770?hl=ko"}
+  {"id": "curated-bts-japan-9", "artistId": "bts", "title": "BTS WORLD TOUR 'ARIRANG' IN JAPAN", "date": "2027-04-28", "time": "16:00", "timezone": "Asia/Tokyo", "city": "도쿄", "country": "일본", "countryCode": "JP", "venue": "MUFG STADIUM (일본국립경기장)", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "팬클럽 추첨제 (Weverse 공지 참조)", "source": "공식 공지 큐레이션 (Weverse)", "sourceUrl": "https://weverse.io/bts/notice/41770?hl=ko"},
+  {"id": "cur-ateez-tokyo-dome-20270512", "artistId": "ateez", "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN", "date": "2027-05-12", "time": "18:00", "timezone": "Asia/Tokyo", "city": "도쿄", "country": "일본", "countryCode": "JP", "venue": "도쿄돔", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "미정", "source": "ATEEZ Japan 공식 공지", "sourceUrl": "https://ateez-official.jp/contents/1140601"},
+  {"id": "cur-ateez-tokyo-dome-20270513", "artistId": "ateez", "title": "2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN", "date": "2027-05-13", "time": "18:00", "timezone": "Asia/Tokyo", "city": "도쿄", "country": "일본", "countryCode": "JP", "venue": "도쿄돔", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "미정", "source": "ATEEZ Japan 공식 공지", "sourceUrl": "https://ateez-official.jp/contents/1140601"},
+  {"id": "cur-ive-mufg-20270703", "artistId": "ive", "title": "IVE MUFG Stadium Concert", "date": "2027-07-03", "time": "17:00", "timezone": "Asia/Tokyo", "city": "도쿄", "country": "일본", "countryCode": "JP", "venue": "MUFG 스타디움 (국립경기장)", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "미정", "source": "IVE Japan 공식 공지", "sourceUrl": "https://ive-official.jp/mob/news/newsShw.php?site=DIVE&cd=OF10449"},
+  {"id": "cur-ive-mufg-20270704", "artistId": "ive", "title": "IVE MUFG Stadium Concert", "date": "2027-07-04", "time": "17:00", "timezone": "Asia/Tokyo", "city": "도쿄", "country": "일본", "countryCode": "JP", "venue": "MUFG 스타디움 (국립경기장)", "presaleAt": null, "generalSaleAt": null, "ticketSeller": "미정", "source": "IVE Japan 공식 공지", "sourceUrl": "https://ive-official.jp/mob/news/newsShw.php?site=DIVE&cd=OF10449"}
 ];
 
 function toggleFollow(follows, artistId){
@@ -327,7 +332,7 @@ function buildIcs(events, now){
       ev.source === "예시 데이터" ? "주의: 예시 데이터이며 실제 공연 일정이 아닙니다." : null
     ].filter(Boolean).join("\n");
     lines.push("BEGIN:VEVENT",
-      `UID:${ev.id}@kpop-concert-calendar.local`,
+      `UID:${ev.id}@biasconcert.com`,
       `DTSTAMP:${stamp}`,
       ...when,
       `SUMMARY:${icsEscape(ev.title)}`,
@@ -478,7 +483,8 @@ function renderIcsLinks(){
     `<a class="ics-link" href="${href}">${label}</a>`;
   $("icsLinks").innerHTML =
     link("calendar/all.ics", "전체 일정 캘린더 추가 (.ics)") +
-    mine.map(id => link(`calendar/${id}.ics`,
+    mine.map(id => link(`webcal://sharehousegirls.github.io/biasconcert/calendar/${id}.ics`,
+      `${artistName(id)} 구독 (webcal)`) + link(`calendar/${id}.ics`,
       `${ARTIST_BY_ID[id].name}만 추가`)).join(" ");
 }
 function render(){
