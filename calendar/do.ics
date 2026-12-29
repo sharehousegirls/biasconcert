@@ -1,0 +1,84 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:D.O. 공연 일정
+BEGIN:VEVENT
+UID:cur-do-dayoff-20270109@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART:20270109T110000Z
+DTEND:20270109T140000Z
+SUMMARY:2026-2027 DOH KYUNG SOO CONCERT TOUR [DAY OFF] in 싱가포르
+LOCATION:Singapore Indoor Stadium\, 싱가포르\, 싱가포르
+DESCRIPTION:아티스트: D.O.\n예매처: 미정\n데이터 출처: 블
+ 리츠웨이 공식 발표 (언론 보도 교차확인)\nhttps://www.cho
+ sun.com/english/kpop-culture-en/2026/08/11/MET4V4DJ4JEA5FX32GFNYFGBZM
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-do-dayoff-20270116@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART:20270116T110000Z
+DTEND:20270116T140000Z
+SUMMARY:2026-2027 DOH KYUNG SOO CONCERT TOUR [DAY OFF] in 홍콩
+LOCATION:AsiaWorld-Expo Hall 10\, 홍콩\, 홍콩
+DESCRIPTION:아티스트: D.O.\n예매처: 미정\n데이터 출처: 블
+ 리츠웨이 공식 발표 (언론 보도 교차확인)\nhttps://www.cho
+ sun.com/english/kpop-culture-en/2026/08/11/MET4V4DJ4JEA5FX32GFNYFGBZM
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-do-dayoff-20270123@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART:20270123T100000Z
+DTEND:20270123T130000Z
+SUMMARY:2026-2027 DOH KYUNG SOO CONCERT TOUR [DAY OFF] in 마닐라
+LOCATION:Araneta Coliseum\, 마닐라\, 필리핀
+DESCRIPTION:아티스트: D.O.\n예매처: 미정\n데이터 출처: 블
+ 리츠웨이 공식 발표 (언론 보도 교차확인)\nhttps://www.cho
+ sun.com/english/kpop-culture-en/2026/08/11/MET4V4DJ4JEA5FX32GFNYFGBZM
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-do-dayoff-20270227@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART:20270227T080000Z
+DTEND:20270227T110000Z
+SUMMARY:2026-2027 DOH KYUNG SOO CONCERT TOUR [DAY OFF] in 도쿄
+LOCATION:Keio Arena Tokyo\, 도쿄\, 일본
+DESCRIPTION:아티스트: D.O.\n예매처: 미정\n데이터 출처: 블
+ 리츠웨이 공식 발표 (언론 보도 교차확인)\nhttps://www.cho
+ sun.com/english/kpop-culture-en/2026/08/11/MET4V4DJ4JEA5FX32GFNYFGBZM
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-do-dayoff-20270228@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART:20270228T070000Z
+DTEND:20270228T100000Z
+SUMMARY:2026-2027 DOH KYUNG SOO CONCERT TOUR [DAY OFF] in 도쿄
+LOCATION:Keio Arena Tokyo\, 도쿄\, 일본
+DESCRIPTION:아티스트: D.O.\n예매처: 미정\n데이터 출처: 블
+ 리츠웨이 공식 발표 (언론 보도 교차확인)\nhttps://www.cho
+ sun.com/english/kpop-culture-en/2026/08/11/MET4V4DJ4JEA5FX32GFNYFGBZM
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-do-dayoff-20270313@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:2026-2027 DOH KYUNG SOO CONCERT TOUR [DAY OFF] in 타이베이
+LOCATION:Taipei Music Center\, 타이베이\, 대만
+DESCRIPTION:아티스트: D.O.\n예매처: 미정\n데이터 출처: 블
+ 리츠웨이 공식 발표 (언론 보도 교차확인)\nhttps://www.cho
+ sun.com/english/kpop-culture-en/2026/08/11/MET4V4DJ4JEA5FX32GFNYFGBZM
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-do-dayoff-20270314@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:2026-2027 DOH KYUNG SOO CONCERT TOUR [DAY OFF] in 타이베이
+LOCATION:Taipei Music Center\, 타이베이\, 대만
+DESCRIPTION:아티스트: D.O.\n예매처: 미정\n데이터 출처: 블
+ 리츠웨이 공식 발표 (언론 보도 교차확인)\nhttps://www.cho
+ sun.com/english/kpop-culture-en/2026/08/11/MET4V4DJ4JEA5FX32GFNYFGBZM
+END:VEVENT
+END:VCALENDAR

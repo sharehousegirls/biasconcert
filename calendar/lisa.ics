@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:LISA 공연 일정
+BEGIN:VEVENT
+UID:cur-lisa-viva-20270220@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:VIVA LA LISA in Macao
+LOCATION:Galaxy Arena\, 마카오\, 마카오
+DESCRIPTION:아티스트: LISA\n예매처: 미정\n데이터 출처: LISA
+  공식 발표 (언론 보도 교차확인)\nhttps://hypebeast.kr/2026/1
+ 2/lisa-macau-mini-residency-concert-show-dates-announcement-info
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-lisa-viva-20270221@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:VIVA LA LISA in Macao
+LOCATION:Galaxy Arena\, 마카오\, 마카오
+DESCRIPTION:아티스트: LISA\n예매처: 미정\n데이터 출처: LISA
+  공식 발표 (언론 보도 교차확인)\nhttps://hypebeast.kr/2026/1
+ 2/lisa-macau-mini-residency-concert-show-dates-announcement-info
+END:VEVENT
+END:VCALENDAR

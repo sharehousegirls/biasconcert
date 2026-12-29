@@ -1,0 +1,51 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MINHO 공연 일정
+BEGIN:VEVENT
+UID:cur-minho-mean-20270102@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:MINHO CONCERT 'MEAN : of feral' in Taipei
+LOCATION:NTU Sports Center\, 타이베이\, 대만
+DESCRIPTION:아티스트: MINHO\n예매처: 미정\n데이터 출처: SM
+ 엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://e
+ nter.etoday.co.kr/news/view/305985
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-minho-mean-20270123@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART;VALUE=DATE:20270123
+DTEND;VALUE=DATE:20270124
+SUMMARY:MINHO CONCERT 'MEAN : of feral' in Hong Kong
+LOCATION:MacPherson Stadium\, 홍콩\, 홍콩
+DESCRIPTION:아티스트: MINHO\n예매처: 미정\n데이터 출처: SM
+ 엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://e
+ nter.etoday.co.kr/news/view/305985
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-minho-mean-20270220@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:MINHO CONCERT 'MEAN : of feral' in Tokyo
+LOCATION:료고쿠 국기관\, 도쿄\, 일본
+DESCRIPTION:아티스트: MINHO\n예매처: 미정\n데이터 출처: SM
+ 엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://e
+ nter.etoday.co.kr/news/view/305985
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-minho-mean-20270221@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:MINHO CONCERT 'MEAN : of feral' in Tokyo
+LOCATION:료고쿠 국기관\, 도쿄\, 일본
+DESCRIPTION:아티스트: MINHO\n예매처: 미정\n데이터 출처: SM
+ 엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://e
+ nter.etoday.co.kr/news/view/305985
+END:VEVENT
+END:VCALENDAR

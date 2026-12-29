@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 ARTIST_NAMES = {
     "bts": "BTS", "seventeen": "SEVENTEEN", "stray-kids": "Stray Kids",
-    "enhypen": "ENHYPEN", "txt": "TXT", "nct": "NCT", "exo": "EXO",
+    "enhypen": "ENHYPEN", "txt": "TXT", "nct-127": "NCT 127", "nct-dream": "NCT DREAM", "nct-wish": "NCT WISH", "exo": "EXO",
     "ateez": "ATEEZ", "riize": "RIIZE", "boynextdoor": "BOYNEXTDOOR",
     "zerobaseone": "ZEROBASEONE", "treasure": "TREASURE", "andteam": "&TEAM",
     "blackpink": "BLACKPINK", "twice": "TWICE", "ive": "IVE", "aespa": "aespa",
@@ -22,6 +22,24 @@ ARTIST_NAMES = {
     "alpha-drive-one": "ALPHA DRIVE ONE", "hearts2hearts": "Hearts2Hearts",
     "tws": "TWS", "kiiikiii": "KiiiKiii", "taeyeon": "TAEYEON",
     "taemin": "TAEMIN", "baekhyun": "BAEKHYUN",
+    "lisa": "LISA",
+    "jennie": "JENNIE",
+    "rose": "ROSÉ",
+    "jisoo": "JISOO",
+    "allday-project": "ALLDAY PROJECT",
+    "cortis": "CORTIS",
+    "meovv": "MEOVV",
+    "izna": "izna",
+    "minho": "MINHO",
+    "kai": "KAI",
+    "jungkook": "JUNG KOOK",
+    "jhope": "j-hope",
+    "jimin": "JIMIN",
+    "v": "V",
+    "rm": "RM",
+    "suga": "SUGA",
+    "jin": "JIN",
+    "do": "D.O.",
 }
 
 

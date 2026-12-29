@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:izna 공연 일정
+BEGIN:VEVENT
+UID:cur-izna-20270312@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:izna "WHO DAT GIRL?" in Fukuoka
+LOCATION:Zepp Fukuoka\, 후쿠오카\, 일본
+DESCRIPTION:아티스트: izna\n예매처: 미정\n데이터 출처: Soom
+ pi 2027 투어 목록 (공식 발표 기반)\nhttps://www.soompi.com/art
+ icle/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-mo
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-izna-20270314@biasconcert.com
+DTSTAMP:20261229T175222Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:izna "WHO DAT GIRL?" in Tokyo
+LOCATION:Zepp Haneda\, 도쿄\, 일본
+DESCRIPTION:아티스트: izna\n예매처: 미정\n데이터 출처: Soom
+ pi 2027 투어 목록 (공식 발표 기반)\nhttps://www.soompi.com/art
+ icle/1880039wpp/2027-k-pop-tour-masterlist-concerts-fan-meetings-and-mo
+END:VEVENT
+END:VCALENDAR

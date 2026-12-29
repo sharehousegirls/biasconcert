@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ARTISTS = [
     ("bts", "BTS", "HYBE"), ("seventeen", "SEVENTEEN", "HYBE"),
     ("stray-kids", "Stray Kids", "JYP"), ("enhypen", "ENHYPEN", "HYBE"),
-    ("txt", "TOMORROW X TOGETHER", "HYBE"), ("nct", "NCT", "SM"),
+    ("txt", "TOMORROW X TOGETHER", "HYBE"), ("nct-127", "NCT 127", "SM"), ("nct-dream", "NCT DREAM", "SM"), ("nct-wish", "NCT WISH", "SM"),
     ("exo", "EXO", "SM"), ("ateez", "ATEEZ", "KQ"),
     ("riize", "RIIZE", "SM"), ("boynextdoor", "BOYNEXTDOOR", "HYBE"),
     ("zerobaseone", "ZEROBASEONE", "WAKEONE"), ("treasure", "TREASURE", "YG"),
@@ -41,6 +41,24 @@ ARTISTS = [
     ("tws", "TWS 투어스", "HYBE"), ("kiiikiii", "KiiiKiii 키키", "Starship"),
     ("taeyeon", "TAEYEON 태연", "SM"), ("taemin", "TAEMIN 태민", "Galaxy"),
     ("baekhyun", "BAEKHYUN 백현", "INB100"),
+    ("lisa", "LISA 리사", "LLOUD"),
+    ("jennie", "JENNIE 제니", "OA"),
+    ("rose", "ROSÉ 로제", "THEBLACKLABEL"),
+    ("jisoo", "JISOO 지수", "BLISSOO"),
+    ("allday-project", "ALLDAY PROJECT 올데이프로젝트", "THEBLACKLABEL"),
+    ("cortis", "CORTIS 코르티스", "HYBE"),
+    ("meovv", "MEOVV 미야오", "THEBLACKLABEL"),
+    ("izna", "izna 이즈나", "WAKEONE"),
+    ("minho", "MINHO 민호", "SM"),
+    ("kai", "KAI 카이", "SM"),
+    ("jungkook", "JUNG KOOK 정국", "HYBE"),
+    ("jhope", "j-hope 제이홉", "HYBE"),
+    ("jimin", "JIMIN 지민", "HYBE"),
+    ("v", "V 뷔", "HYBE"),
+    ("rm", "RM RM", "HYBE"),
+    ("suga", "SUGA 슈가", "HYBE"),
+    ("jin", "JIN 진", "HYBE"),
+    ("do", "D.O. 도경수", "BLITZWAY"),
 ]
 
 # 큐레이션 대상 지역(동남아·대만·홍콩·일본)과 현지 예매처(교차 검증용)

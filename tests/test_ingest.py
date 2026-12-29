@@ -104,7 +104,7 @@ class RosterMatchTest(unittest.TestCase):
                         ("RIIZE CONCERT TOUR", "riize"), ("엑소 콘서트", "exo"),
                         ("EXO-KASE Fancon Tour", "exo"), ("트레저 콘서트 [대구]", "treasure"),
                         ("아이브 월드투어", "ive"), ("에스파 콘서트", "aespa"),
-                        ("2027 아이유 콘서트", "iu"), ("NCT WISH 2nd CONCERT", "nct")]:
+                        ("2027 아이유 콘서트", "iu"), ("NCT WISH 2nd CONCERT", "nct-wish")]:
             with self.subTest(t):
                 self.assertEqual(self.match(t), want)
 
