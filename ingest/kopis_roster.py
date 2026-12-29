@@ -42,9 +42,16 @@ ALIASES = {
     "blackpink": ["BLACKPINK", "블랙핑크"], "twice": ["TWICE", "트와이스"],
     "ive": ["IVE", "아이브"], "aespa": ["aespa", "에스파"],
     "le-sserafim": ["LE SSERAFIM", "르세라핌"], "itzy": ["ITZY"],  # "있지"는 일반 단어라 별칭에서 제외
-    "gidle": ["(G)I-DLE", "i-dle", "(여자)아이들", "여자아이들"],  # 단독 "아이들"은 일반 단어 "illit": ["ILLIT", "아일릿"],
+    "gidle": ["(G)I-DLE", "i-dle", "(여자)아이들", "여자아이들"],  # 단독 "아이들"은 일반 단어라 제외
+    "illit": ["ILLIT", "아일릿"],
     "babymonster": ["BABYMONSTER", "베이비몬스터"],
     "iu": ["아이유"], "gdragon": ["G-DRAGON", "지드래곤", "권지용"],
+    "kickflip": ["KickFlip", "킥플립"],
+    "alpha-drive-one": ["ALPHA DRIVE ONE", "알파드라이브원"],
+    "hearts2hearts": ["Hearts2Hearts", "하츠투하츠"],
+    "tws": ["TWS", "투어스"], "kiiikiii": ["KiiiKiii", "키키"],
+    "taeyeon": ["TAEYEON", "태연"], "taemin": ["TAEMIN", "태민"],
+    "baekhyun": ["BAEKHYUN", "백현"],
 }
 WEEKDAY_KO = ["월요일", "화요일", "수요일", "목요일", "금요일", "토요일", "일요일"]
 AREA_CITY = {"서울특별시": ("서울", "대한민국", "KR", "Asia/Seoul"),

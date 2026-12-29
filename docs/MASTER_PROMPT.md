@@ -8,7 +8,7 @@
 - 서비스명: **BiasConcert** (bias = K-pop 팬덤에서 "최애")
 - 한 줄 정의: 좋아하는 가수를 팔로우하면 그 가수의 전세계 공연 일정과
   티켓 오픈 정보를 한 캘린더에서 보고, 내 캘린더로 가져갈 수 있는 서비스
-- 시작 범위: K-pop 아티스트 24팀, 대한민국 내 공연 + 세계공연(월드투어)
+- 시작 범위: K-pop 아티스트 32팀, 대한민국 내 공연 + 세계공연(월드투어)
 - 확장 방향: 전세계 가수로 로스터 확장
 - 도메인: biasconcert.com (Cloudflare Registrar, 연 US$11.17, 자동 갱신)
 - 연락 이메일: contact@biasconcert.com (Cloudflare Email Routing → Gmail 전달)
@@ -39,15 +39,18 @@
 평가자는 자체 평가자, Gemini, ChatGPT 각각. 아이디어마다 열=평가 기준,
 행=평가자, 총합점수 열을 둔 표로 발표한다.
 
-## 3. 아티스트 로스터 (24팀)
+## 3. 아티스트 로스터 (32팀)
 
-- 남자 그룹 13: BTS, SEVENTEEN, Stray Kids, ENHYPEN, TXT, NCT, EXO,
-  ATEEZ, RIIZE, BOYNEXTDOOR, ZEROBASEONE, TREASURE, &TEAM
-- 여자 그룹 9: BLACKPINK, TWICE, IVE, aespa, LE SSERAFIM, ITZY,
-  (G)I-DLE, ILLIT, BABYMONSTER
-- 솔로 2: IU, G-DRAGON
+- 남자 그룹 16: BTS, SEVENTEEN, Stray Kids, ENHYPEN, TXT, NCT, EXO,
+  ATEEZ, RIIZE, BOYNEXTDOOR, ZEROBASEONE, TREASURE, &TEAM,
+  KickFlip, ALPHA DRIVE ONE, TWS
+- 여자 그룹 11: BLACKPINK, TWICE, IVE, aespa, LE SSERAFIM, ITZY,
+  (G)I-DLE, ILLIT, BABYMONSTER, Hearts2Hearts, KiiiKiii
+- 솔로 5: IU, G-DRAGON, 태연(TAEYEON), 태민(TAEMIN), 백현(BAEKHYUN)
 
-임시 선정 로스터다. 출시 전 데이터 기준 재선정을 검토한다.
+2026-12-30 사용자 승인으로 신생팀 5팀과 솔로 3명을 추가했다(24→32팀).
+2차 후보: LISA, JENNIE, ROSÉ, ALLDAY PROJECT, CORTIS, MEOVV, izna,
+민호, 카이. 북미 승인 또는 단독 투어 확정 시 검토한다.
 
 ## 4. 대륙별 데이터 전략
 

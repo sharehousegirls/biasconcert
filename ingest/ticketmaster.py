@@ -35,6 +35,9 @@ ROSTER_KEYWORDS = {
     "boynextdoor": "BOYNEXTDOOR", "zerobaseone": "ZEROBASEONE",
     "treasure": "TREASURE", "illit": "ILLIT", "babymonster": "BABYMONSTER",
     "andteam": "&TEAM", "iu": "IU", "gdragon": "G-DRAGON",
+    "kickflip": "KickFlip", "alpha-drive-one": "ALPHA DRIVE ONE",
+    "hearts2hearts": "Hearts2Hearts", "tws": "TWS", "kiiikiii": "KiiiKiii",
+    "taeyeon": "TAEYEON", "taemin": "TAEMIN", "baekhyun": "BAEKHYUN",
 }
 
 

@@ -6,7 +6,7 @@ METHOD:PUBLISH
 X-WR-CALNAME:K-pop 공연 일정
 BEGIN:VEVENT
 UID:kopis-PF308489-1@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270101T090000Z
 DTEND:20270101T120000Z
 SUMMARY:Stray Kids World Tour: RUN IT SEOUL SPECIAL
@@ -17,7 +17,7 @@ DESCRIPTION:아티스트: Stray Kids\n예매처: 놀유니버스\n데이
 END:VEVENT
 BEGIN:VEVENT
 UID:kopis-PF308489-2@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270102T080000Z
 DTEND:20270102T110000Z
 SUMMARY:Stray Kids World Tour: RUN IT SEOUL SPECIAL
@@ -28,7 +28,7 @@ DESCRIPTION:아티스트: Stray Kids\n예매처: 놀유니버스\n데이
 END:VEVENT
 BEGIN:VEVENT
 UID:kopis-PF307656-1@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270108T100000Z
 DTEND:20270108T130000Z
 SUMMARY:EXO-KASE Fancon Tour: SILENT CITY [서울]
@@ -39,7 +39,7 @@ DESCRIPTION:아티스트: EXO\n예매처: 멜론티켓\n데이터 출처:
 END:VEVENT
 BEGIN:VEVENT
 UID:kopis-PF307656-2@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270109T090000Z
 DTEND:20270109T120000Z
 SUMMARY:EXO-KASE Fancon Tour: SILENT CITY [서울]
@@ -50,7 +50,7 @@ DESCRIPTION:아티스트: EXO\n예매처: 멜론티켓\n데이터 출처:
 END:VEVENT
 BEGIN:VEVENT
 UID:kopis-PF307656-3@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270110T080000Z
 DTEND:20270110T110000Z
 SUMMARY:EXO-KASE Fancon Tour: SILENT CITY [서울]
@@ -61,7 +61,7 @@ DESCRIPTION:아티스트: EXO\n예매처: 멜론티켓\n데이터 출처:
 END:VEVENT
 BEGIN:VEVENT
 UID:kopis-PF305189-1@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270115T090000Z
 DTEND:20270115T120000Z
 SUMMARY:NCT WISH 2nd CONCERT TOUR INTO THE WISH: Face Our WISH [서울]
@@ -71,8 +71,20 @@ DESCRIPTION:아티스트: NCT\n예매처: 멜론티켓\n데이터 출처:
  /index.htm?prodId=214071
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270115@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270115T100000Z
+DTEND:20270115T130000Z
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Seoul
+LOCATION:KSPO DOME\, 서울\, 대한민국
+DESCRIPTION:아티스트: TAEYEON\n예매처: 멜론티켓\n데이터 출
+ 처: SM엔터테인먼트 공식 발표 (언론 보도 교차확인)\nht
+ tps://kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia
+ -tour-2027/
+END:VEVENT
+BEGIN:VEVENT
 UID:kopis-PF305189-2@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270116T080000Z
 DTEND:20270116T110000Z
 SUMMARY:NCT WISH 2nd CONCERT TOUR INTO THE WISH: Face Our WISH [서울]
@@ -82,8 +94,32 @@ DESCRIPTION:아티스트: NCT\n예매처: 멜론티켓\n데이터 출처:
  /index.htm?prodId=214071
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270116@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270116T080000Z
+DTEND:20270116T110000Z
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Seoul
+LOCATION:KSPO DOME\, 서울\, 대한민국
+DESCRIPTION:아티스트: TAEYEON\n예매처: 멜론티켓\n데이터 출
+ 처: SM엔터테인먼트 공식 발표 (언론 보도 교차확인)\nht
+ tps://kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia
+ -tour-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270117@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270117T080000Z
+DTEND:20270117T110000Z
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Seoul
+LOCATION:KSPO DOME\, 서울\, 대한민국
+DESCRIPTION:아티스트: TAEYEON\n예매처: 멜론티켓\n데이터 출
+ 처: SM엔터테인먼트 공식 발표 (언론 보도 교차확인)\nht
+ tps://kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia
+ -tour-2027/
+END:VEVENT
+BEGIN:VEVENT
 UID:kopis-PF308031-1@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270122T100000Z
 DTEND:20270122T130000Z
 SUMMARY:ATEEZ WORLD TOUR: ZERO TO ALL [인천]
@@ -94,7 +130,7 @@ DESCRIPTION:아티스트: ATEEZ\n예매처: 놀유니버스\n데이터
 END:VEVENT
 BEGIN:VEVENT
 UID:kopis-PF308031-2@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270123T080000Z
 DTEND:20270123T110000Z
 SUMMARY:ATEEZ WORLD TOUR: ZERO TO ALL [인천]
@@ -104,8 +140,20 @@ DESCRIPTION:아티스트: ATEEZ\n예매처: 놀유니버스\n데이터
  icket/Goods/GoodsInfo.asp?GoodsCode=26015983
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-taemin-liminal-20270123@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270123T110000Z
+DTEND:20270123T140000Z
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 싱가포르
+LOCATION:Arena @ EXPO\, 싱가포르\, 싱가포르
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.ko
+ reajoongangdaily.com/entertainment/taemin-adds-seven-tour-stops-in-asia-
+ to-liminal-world-tournbsp/12994672
+END:VEVENT
+BEGIN:VEVENT
 UID:kopis-PF308031-3@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270124T070000Z
 DTEND:20270124T100000Z
 SUMMARY:ATEEZ WORLD TOUR: ZERO TO ALL [인천]
@@ -115,8 +163,19 @@ DESCRIPTION:아티스트: ATEEZ\n예매처: 놀유니버스\n데이터
  icket/Goods/GoodsInfo.asp?GoodsCode=26015983
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-kickflip-kotw-20270129@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270129T100000Z
+DTEND:20270129T130000Z
+SUMMARY:2027 KickFlip the 1st Tour <KICK OFF THE WALL> in SEOUL
+LOCATION:KBS 아레나\, 서울\, 대한민국
+DESCRIPTION:아티스트: KickFlip\n예매처: 티켓링크\n데이터 
+ 출처: JYP엔터테인먼트 공식 발표 (언론 보도 교차확인)
+ \nhttps://sports.donga.com/ent/article/all/20261214/135200001/1
+END:VEVENT
+BEGIN:VEVENT
 UID:kopis-PF309127-1@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270129T103000Z
 DTEND:20270129T133000Z
 SUMMARY:IVE WORLD TOUR: SHOW WHAT I AM (앵콜)
@@ -127,7 +186,7 @@ DESCRIPTION:아티스트: IVE\n예매처: 멜론티켓\n데이터 출처:
 END:VEVENT
 BEGIN:VEVENT
 UID:kopis-PF309127-2@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270130T090000Z
 DTEND:20270130T120000Z
 SUMMARY:IVE WORLD TOUR: SHOW WHAT I AM (앵콜)
@@ -137,8 +196,43 @@ DESCRIPTION:아티스트: IVE\n예매처: 멜론티켓\n데이터 출처:
  /index.htm?prodId=214368
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-kickflip-kotw-20270130@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270130T090000Z
+DTEND:20270130T120000Z
+SUMMARY:2027 KickFlip the 1st Tour <KICK OFF THE WALL> in SEOUL
+LOCATION:KBS 아레나\, 서울\, 대한민국
+DESCRIPTION:아티스트: KickFlip\n예매처: 티켓링크\n데이터 
+ 출처: JYP엔터테인먼트 공식 발표 (언론 보도 교차확인)
+ \nhttps://sports.donga.com/ent/article/all/20261214/135200001/1
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270130@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270130T110000Z
+DTEND:20270130T140000Z
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Macau
+LOCATION:갤럭시 아레나\, 마카오\, 마카오
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taemin-liminal-20270130@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270130T110000Z
+DTEND:20270130T140000Z
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 마카오
+LOCATION:Studio City Event Center\, 마카오\, 마카오
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.ko
+ reajoongangdaily.com/entertainment/taemin-adds-seven-tour-stops-in-asia-
+ to-liminal-world-tournbsp/12994672
+END:VEVENT
+BEGIN:VEVENT
 UID:kopis-PF309127-3@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270131T070000Z
 DTEND:20270131T100000Z
 SUMMARY:IVE WORLD TOUR: SHOW WHAT I AM (앵콜)
@@ -148,8 +242,90 @@ DESCRIPTION:아티스트: IVE\n예매처: 멜론티켓\n데이터 출처:
  /index.htm?prodId=214368
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-kickflip-kotw-20270131@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270131T080000Z
+DTEND:20270131T110000Z
+SUMMARY:2027 KickFlip the 1st Tour <KICK OFF THE WALL> in SEOUL
+LOCATION:KBS 아레나\, 서울\, 대한민국
+DESCRIPTION:아티스트: KickFlip\n예매처: 티켓링크\n데이터 
+ 출처: JYP엔터테인먼트 공식 발표 (언론 보도 교차확인)
+ \nhttps://sports.donga.com/ent/article/all/20261214/135200001/1
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270131@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270131T100000Z
+DTEND:20270131T130000Z
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Macau
+LOCATION:갤럭시 아레나\, 마카오\, 마카오
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taemin-liminal-20270209@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270209T100000Z
+DTEND:20270209T130000Z
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 타이베이
+LOCATION:Taipei Arena\, 타이베이\, 대만
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.ko
+ reajoongangdaily.com/entertainment/taemin-adds-seven-tour-stops-in-asia-
+ to-liminal-world-tournbsp/12994672
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taemin-liminal-20270226@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270227
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 멜버른
+LOCATION:The Plenary\, MCEC\, 멜버른\, 호주
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.ko
+ reajoongangdaily.com/entertainment/taemin-adds-seven-tour-stops-in-asia-
+ to-liminal-world-tournbsp/12994672
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270227@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Bangkok
+LOCATION:임팩트 아레나\, 방콕\, 태국
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taemin-liminal-20270228@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 시드니
+LOCATION:TikTok Entertainment Centre\, 시드니\, 호주
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.ko
+ reajoongangdaily.com/entertainment/taemin-adds-seven-tour-stops-in-asia-
+ to-liminal-world-tournbsp/12994672
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-kickflip-kotw-20270313@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:2027 KickFlip the 1st Tour <KICK OFF THE WALL> in 홍콩
+LOCATION:미정\, 홍콩\, 홍콩
+DESCRIPTION:아티스트: KickFlip\n예매처: 미정\n데이터 출처: 
+ JYP엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps:
+ //sports.donga.com/ent/article/all/20261214/135200001/1
+END:VEVENT
+BEGIN:VEVENT
 UID:cur-bts-bulacan-20270316@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART;VALUE=DATE:20270316
 DTEND;VALUE=DATE:20270317
 SUMMARY:BTS WORLD TOUR 'ARIRANG' IN BULACAN
@@ -158,8 +334,44 @@ DESCRIPTION:아티스트: BTS\n예매처: Ticketmaster\n데이터 출처:
   BIGHIT MUSIC Weverse 공지\nhttps://weverse.io/bts/notice/36777
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-taemin-liminal-20270320@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 방콕
+LOCATION:BITEC Live\, 방콕\, 태국
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.ko
+ reajoongangdaily.com/entertainment/taemin-adds-seven-tour-stops-in-asia-
+ to-liminal-world-tournbsp/12994672
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270327@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Hong Kong
+LOCATION:홍콩 콜리세움\, 홍콩\, 홍콩
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taemin-liminal-20270327@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 쿠알라룸푸르
+LOCATION:Idea Live Arena\, 쿠알라룸푸르\, 말레이시아
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.ko
+ reajoongangdaily.com/entertainment/taemin-adds-seven-tour-stops-in-asia-
+ to-liminal-world-tournbsp/12994672
+END:VEVENT
+BEGIN:VEVENT
 UID:curated-bts-japan-1@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270327T080000Z
 DTEND:20270327T110000Z
 SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
@@ -169,8 +381,20 @@ DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse
  https://weverse.io/bts/notice/41770?hl=ko
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270328@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Hong Kong
+LOCATION:홍콩 콜리세움\, 홍콩\, 홍콩
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
 UID:curated-bts-japan-2@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270328T070000Z
 DTEND:20270328T100000Z
 SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
@@ -180,8 +404,31 @@ DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse
  https://weverse.io/bts/notice/41770?hl=ko
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270403@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Taipei
+LOCATION:타이베이 돔\, 타이베이\, 대만
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-kickflip-kotw-20270403@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:2027 KickFlip the 1st Tour <KICK OFF THE WALL> in 타이베이
+LOCATION:미정\, 타이베이\, 대만
+DESCRIPTION:아티스트: KickFlip\n예매처: 미정\n데이터 출처: 
+ JYP엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps:
+ //sports.donga.com/ent/article/all/20261214/135200001/1
+END:VEVENT
+BEGIN:VEVENT
 UID:curated-bts-japan-3@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270408T090000Z
 DTEND:20270408T120000Z
 SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
@@ -192,7 +439,7 @@ DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse
 END:VEVENT
 BEGIN:VEVENT
 UID:curated-bts-japan-4@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270410T090000Z
 DTEND:20270410T120000Z
 SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
@@ -203,7 +450,7 @@ DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse
 END:VEVENT
 BEGIN:VEVENT
 UID:curated-bts-japan-5@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270411T090000Z
 DTEND:20270411T120000Z
 SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
@@ -213,8 +460,103 @@ DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse
  https://weverse.io/bts/notice/41770?hl=ko
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-taemin-liminal-20270414@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 시카고
+LOCATION:Wintrust Arena\, 시카고\, 미국
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.se
+ oulpulsenews.com/2026/12/taemin-liminal-north-america-tour-2027-dates-ti
+ ckets.html
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taemin-liminal-20270416@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 뉴욕
+LOCATION:Infosys Theater at Madison Square Garden\, 뉴욕\, 미국
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.se
+ oulpulsenews.com/2026/12/taemin-liminal-north-america-tour-2027-dates-ti
+ ckets.html
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270417@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Tokyo
+LOCATION:게이오 아레나 도쿄\, 도쿄\, 일본
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-kickflip-kotw-20270417@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:2027 KickFlip the 1st Tour <KICK OFF THE WALL> in 자카르타
+LOCATION:미정\, 자카르타\, 인도네시아
+DESCRIPTION:아티스트: KickFlip\n예매처: 미정\n데이터 출처: 
+ JYP엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps:
+ //sports.donga.com/ent/article/all/20261214/135200001/1
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270418@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Tokyo
+LOCATION:게이오 아레나 도쿄\, 도쿄\, 일본
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taemin-liminal-20270420@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 그랜드프레리
+LOCATION:Texas Trust CU Theatre\, 그랜드프레리\, 미국
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.se
+ oulpulsenews.com/2026/12/taemin-liminal-north-america-tour-2027-dates-ti
+ ckets.html
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taemin-liminal-20270423@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 라스베이거스
+LOCATION:Dolby Live at Park MGM\, 라스베이거스\, 미국
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.se
+ oulpulsenews.com/2026/12/taemin-liminal-north-america-tour-2027-dates-ti
+ ckets.html
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taemin-liminal-20270424@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 로스앤젤레스
+LOCATION:Shrine Auditorium\, 로스앤젤레스\, 미국
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.se
+ oulpulsenews.com/2026/12/taemin-liminal-north-america-tour-2027-dates-ti
+ ckets.html
+END:VEVENT
+BEGIN:VEVENT
 UID:curated-bts-japan-6@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270424T090000Z
 DTEND:20270424T120000Z
 SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
@@ -225,7 +567,7 @@ DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse
 END:VEVENT
 BEGIN:VEVENT
 UID:curated-bts-japan-7@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270425T090000Z
 DTEND:20270425T120000Z
 SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
@@ -235,8 +577,21 @@ DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse
  https://weverse.io/bts/notice/41770?hl=ko
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-taemin-liminal-20270426@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:2026-27 TAEMIN WORLD TOUR <LiMiNaL> in 샌프란시스코
+LOCATION:The Theater at Bill Graham Civic Auditorium\, 샌프란시스코
+ \, 미국
+DESCRIPTION:아티스트: TAEMIN\n예매처: 미정\n데이터 출처: 
+ 태민 공식 투어 발표 (언론 보도 교차확인)\nhttps://www.se
+ oulpulsenews.com/2026/12/taemin-liminal-north-america-tour-2027-dates-ti
+ ckets.html
+END:VEVENT
+BEGIN:VEVENT
 UID:curated-bts-japan-8@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270427T090000Z
 DTEND:20270427T120000Z
 SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
@@ -247,7 +602,7 @@ DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse
 END:VEVENT
 BEGIN:VEVENT
 UID:curated-bts-japan-9@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270428T070000Z
 DTEND:20270428T100000Z
 SUMMARY:BTS WORLD TOUR 'ARIRANG' IN JAPAN
@@ -258,7 +613,7 @@ DESCRIPTION:아티스트: BTS\n예매처: 팬클럽 추첨제 (Weverse
 END:VEVENT
 BEGIN:VEVENT
 UID:cur-ateez-tokyo-dome-20270512@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270512T090000Z
 DTEND:20270512T120000Z
 SUMMARY:2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN
@@ -268,7 +623,7 @@ DESCRIPTION:아티스트: ATEEZ\n예매처: 미정\n데이터 출처: ATE
 END:VEVENT
 BEGIN:VEVENT
 UID:cur-ateez-tokyo-dome-20270513@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270513T090000Z
 DTEND:20270513T120000Z
 SUMMARY:2027 ATEEZ WORLD TOUR [ZERO TO ALL] IN JAPAN
@@ -277,8 +632,30 @@ DESCRIPTION:아티스트: ATEEZ\n예매처: 미정\n데이터 출처: ATE
  EZ Japan 공식 공지\nhttps://ateez-official.jp/contents/1140601
 END:VEVENT
 BEGIN:VEVENT
+UID:cur-kickflip-kotw-20270515@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:2027 KickFlip the 1st Tour <KICK OFF THE WALL> in 방콕
+LOCATION:미정\, 방콕\, 태국
+DESCRIPTION:아티스트: KickFlip\n예매처: 미정\n데이터 출처: 
+ JYP엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps:
+ //sports.donga.com/ent/article/all/20261214/135200001/1
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-kickflip-kotw-20270612@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270612
+DTEND;VALUE=DATE:20270613
+SUMMARY:2027 KickFlip the 1st Tour <KICK OFF THE WALL> in 싱가포르
+LOCATION:미정\, 싱가포르\, 싱가포르
+DESCRIPTION:아티스트: KickFlip\n예매처: 미정\n데이터 출처: 
+ JYP엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps:
+ //sports.donga.com/ent/article/all/20261214/135200001/1
+END:VEVENT
+BEGIN:VEVENT
 UID:cur-ive-mufg-20270703@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270703T080000Z
 DTEND:20270703T110000Z
 SUMMARY:IVE MUFG Stadium Concert
@@ -289,7 +666,7 @@ DESCRIPTION:아티스트: IVE\n예매처: 미정\n데이터 출처: IVE J
 END:VEVENT
 BEGIN:VEVENT
 UID:cur-ive-mufg-20270704@biasconcert.com
-DTSTAMP:20261229T172843Z
+DTSTAMP:20261229T175101Z
 DTSTART:20270704T080000Z
 DTEND:20270704T110000Z
 SUMMARY:IVE MUFG Stadium Concert

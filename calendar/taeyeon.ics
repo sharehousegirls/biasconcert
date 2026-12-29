@@ -1,0 +1,139 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TAEYEON 공연 일정
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270115@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270115T100000Z
+DTEND:20270115T130000Z
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Seoul
+LOCATION:KSPO DOME\, 서울\, 대한민국
+DESCRIPTION:아티스트: TAEYEON\n예매처: 멜론티켓\n데이터 출
+ 처: SM엔터테인먼트 공식 발표 (언론 보도 교차확인)\nht
+ tps://kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia
+ -tour-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270116@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270116T080000Z
+DTEND:20270116T110000Z
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Seoul
+LOCATION:KSPO DOME\, 서울\, 대한민국
+DESCRIPTION:아티스트: TAEYEON\n예매처: 멜론티켓\n데이터 출
+ 처: SM엔터테인먼트 공식 발표 (언론 보도 교차확인)\nht
+ tps://kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia
+ -tour-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270117@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270117T080000Z
+DTEND:20270117T110000Z
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Seoul
+LOCATION:KSPO DOME\, 서울\, 대한민국
+DESCRIPTION:아티스트: TAEYEON\n예매처: 멜론티켓\n데이터 출
+ 처: SM엔터테인먼트 공식 발표 (언론 보도 교차확인)\nht
+ tps://kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia
+ -tour-2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270130@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270130T110000Z
+DTEND:20270130T140000Z
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Macau
+LOCATION:갤럭시 아레나\, 마카오\, 마카오
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270131@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART:20270131T100000Z
+DTEND:20270131T130000Z
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Macau
+LOCATION:갤럭시 아레나\, 마카오\, 마카오
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270227@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270227
+DTEND;VALUE=DATE:20270228
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Bangkok
+LOCATION:임팩트 아레나\, 방콕\, 태국
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270327@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Hong Kong
+LOCATION:홍콩 콜리세움\, 홍콩\, 홍콩
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270328@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270328
+DTEND;VALUE=DATE:20270329
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Hong Kong
+LOCATION:홍콩 콜리세움\, 홍콩\, 홍콩
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270403@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Taipei
+LOCATION:타이베이 돔\, 타이베이\, 대만
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270417@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Tokyo
+LOCATION:게이오 아레나 도쿄\, 도쿄\, 일본
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyeon-fly-20270418@biasconcert.com
+DTSTAMP:20261229T175101Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:TAEYEON CONCERT – F.L.Y. in Tokyo
+LOCATION:게이오 아레나 도쿄\, 도쿄\, 일본
+DESCRIPTION:아티스트: TAEYEON\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttps://
+ kidolnews.com/2026/12/03/taeyeon-fly-seoul-kspo-dome-sold-out-asia-tour-
+ 2027/
+END:VEVENT
+END:VCALENDAR

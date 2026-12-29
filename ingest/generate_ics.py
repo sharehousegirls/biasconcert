@@ -18,7 +18,10 @@ ARTIST_NAMES = {
     "blackpink": "BLACKPINK", "twice": "TWICE", "ive": "IVE", "aespa": "aespa",
     "le-sserafim": "LE SSERAFIM", "itzy": "ITZY", "gidle": "(G)I-DLE",
     "illit": "ILLIT", "babymonster": "BABYMONSTER", "iu": "IU",
-    "gdragon": "G-DRAGON",
+    "gdragon": "G-DRAGON", "kickflip": "KickFlip",
+    "alpha-drive-one": "ALPHA DRIVE ONE", "hearts2hearts": "Hearts2Hearts",
+    "tws": "TWS", "kiiikiii": "KiiiKiii", "taeyeon": "TAEYEON",
+    "taemin": "TAEMIN", "baekhyun": "BAEKHYUN",
 }
 
 

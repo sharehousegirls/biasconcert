@@ -50,6 +50,12 @@ ROSTER = {
     "andteam": ["&TEAM", "앤팀"],
     "iu": ["IU", "아이유"],
     "gdragon": ["G-DRAGON", "지드래곤"],
+    "kickflip": ["KickFlip", "킥플립"],
+    "alpha-drive-one": ["ALPHA DRIVE ONE", "알파드라이브원"],
+    "hearts2hearts": ["Hearts2Hearts", "하츠투하츠"],
+    "tws": ["TWS", "투어스"], "kiiikiii": ["KiiiKiii", "키키"],
+    "taeyeon": ["TAEYEON", "태연"], "taemin": ["TAEMIN", "태민"],
+    "baekhyun": ["BAEKHYUN", "백현"],
 }
 
 

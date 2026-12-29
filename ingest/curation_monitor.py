@@ -35,6 +35,12 @@ ARTISTS = [
     ("itzy", "ITZY", "JYP"), ("gidle", "(G)I-DLE", "Cube"),
     ("illit", "ILLIT", "HYBE"), ("babymonster", "BABYMONSTER", "YG"),
     ("iu", "IU 아이유", "EDAM"), ("gdragon", "G-DRAGON", "Galaxy"),
+    ("kickflip", "KickFlip 킥플립", "JYP"),
+    ("alpha-drive-one", "ALPHA DRIVE ONE 알파드라이브원", "WAKEONE"),
+    ("hearts2hearts", "Hearts2Hearts 하츠투하츠", "SM"),
+    ("tws", "TWS 투어스", "HYBE"), ("kiiikiii", "KiiiKiii 키키", "Starship"),
+    ("taeyeon", "TAEYEON 태연", "SM"), ("taemin", "TAEMIN 태민", "Galaxy"),
+    ("baekhyun", "BAEKHYUN 백현", "INB100"),
 ]
 
 # 큐레이션 대상 지역(동남아·대만·홍콩·일본)과 현지 예매처(교차 검증용)
