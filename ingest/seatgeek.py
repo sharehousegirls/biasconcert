@@ -50,6 +50,15 @@ def match_artist_id(event: dict, fallback_keyword: str) -> str:
     return slugify(fallback_keyword)
 
 
+TZ_MAP = {
+    "US/Eastern": "America/New_York", "US/Central": "America/Chicago",
+    "US/Mountain": "America/Denver", "US/Pacific": "America/Los_Angeles",
+    "US/Alaska": "America/Anchorage", "US/Hawaii": "Pacific/Honolulu",
+    "US/Arizona": "America/Phoenix", "Canada/Eastern": "America/Toronto",
+    "Canada/Central": "America/Winnipeg", "Canada/Mountain": "America/Edmonton",
+    "Canada/Pacific": "America/Vancouver", "Canada/Atlantic": "America/Halifax",
+}
+
 def parse_event(event: dict, fallback_keyword: str) -> dict:
     venue = event.get("venue") or {}
     local = event.get("datetime_local") or ""  # 예: 2027-05-01T19:30:00
@@ -60,7 +69,7 @@ def parse_event(event: dict, fallback_keyword: str) -> dict:
         "title": event.get("title", ""),
         "date": date,
         "time": time_part[:5],
-        "timezone": venue.get("timezone") or "UTC",
+        "timezone": TZ_MAP.get(venue.get("timezone") or "", venue.get("timezone") or "UTC"),
         "city": venue.get("city", ""),
         "country": venue.get("country", ""),
         "countryCode": venue.get("country", ""),
@@ -75,7 +84,12 @@ def parse_event(event: dict, fallback_keyword: str) -> dict:
 
 
 def parse_payload(payload: dict, fallback_keyword: str) -> list[dict]:
-    return [parse_event(e, fallback_keyword) for e in payload.get("events") or []]
+    out = []
+    for e in payload.get("events") or []:
+        names = [p.get("name", "").lower() for p in e.get("performers") or []]
+        if any(k.lower() in names for k in ROSTER_KEYWORDS.values()):
+            out.append(parse_event(e, fallback_keyword))
+    return out
 
 
 def fetch_events(client_id: str, keyword: str, per_page: int) -> list[dict]:
