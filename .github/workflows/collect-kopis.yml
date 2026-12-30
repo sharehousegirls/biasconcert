@@ -25,6 +25,11 @@ jobs:
         env:
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
         run: python3 ingest/ticketmaster.py --all-roster --if-key --out data/roster_events_ticketmaster.json
+      - name: Collect overseas concerts from SeatGeek
+        env:
+          SEATGEEK_CLIENT_ID: ${{ secrets.SEATGEEK_CLIENT_ID }}
+          SEATGEEK_CLIENT_SECRET: ${{ secrets.SEATGEEK_CLIENT_SECRET }}
+        run: python3 ingest/seatgeek.py --all-roster --if-key --out data/roster_events_seatgeek.json
       - name: Monitor curation candidates (SE Asia / Japan)
         run: python3 ingest/curation_monitor.py
       - name: Generate calendar (.ics) files
@@ -41,6 +46,7 @@ jobs:
           git config user.email "contact@biasconcert.com"
           git add data/roster_events_kopis.json data/curation_candidates.json data/curation_state.json data/roster_review.json calendar index.html
           [ -f data/roster_events_ticketmaster.json ] && git add data/roster_events_ticketmaster.json || true
+          [ -f data/roster_events_seatgeek.json ] && git add data/roster_events_seatgeek.json || true
           if git diff --cached --quiet; then
             echo "변경 없음"
           else

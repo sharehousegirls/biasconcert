@@ -111,6 +111,9 @@ def main():
     tm_path = ROOT / "data/roster_events_ticketmaster.json"
     if tm_path.exists():
         events += json.loads(tm_path.read_text())
+    sg_path = ROOT / "data/roster_events_seatgeek.json"
+    if sg_path.exists():
+        events += json.loads(sg_path.read_text())
     events = [e for e in events if e.get("kind") != "tribute"]
     events.sort(key=lambda e: (e["date"], e["time"] or ""))
     out = ROOT / "calendar"

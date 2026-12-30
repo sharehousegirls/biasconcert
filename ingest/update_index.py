@@ -14,6 +14,9 @@ if curated_path.exists():
 tm_path = ROOT / "data/roster_events_ticketmaster.json"
 if tm_path.exists():
     events += json.loads(tm_path.read_text())
+sg_path = ROOT / "data/roster_events_seatgeek.json"
+if sg_path.exists():
+    events += json.loads(sg_path.read_text())
 # 소스 간 중복 병합: 같은 아티스트·날짜·도시는 예매 정보가 더 많은 쪽을 남긴다
 def richness(e):
     return sum(1 for k in ("presaleAt", "generalSaleAt", "sourceUrl") if e.get(k))
