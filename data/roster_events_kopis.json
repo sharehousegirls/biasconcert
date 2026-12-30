@@ -90,6 +90,24 @@
   "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214310"
  },
  {
+  "id": "kopis-PF308455-1",
+  "artistId": "kai",
+  "kind": "concert",
+  "title": "KAI B-day PARTY: 곰일파티 2",
+  "date": "2027-01-12",
+  "time": "20:00",
+  "timezone": "Asia/Seoul",
+  "city": "서울",
+  "country": "대한민국",
+  "countryCode": "KR",
+  "venue": "예스24 라이브홀",
+  "presaleAt": null,
+  "generalSaleAt": null,
+  "ticketSeller": "예스24",
+  "source": "KOPIS 공연예술통합전산망",
+  "sourceUrl": "https://ticket.yes24.com/Perf/61379"
+ },
+ {
   "id": "kopis-PF305189-1",
   "artistId": "nct-wish",
   "kind": "concert",
@@ -108,6 +126,42 @@
   "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214071"
  },
  {
+  "id": "kopis-PF308030-1",
+  "artistId": "taeyeon",
+  "kind": "concert",
+  "title": "TAEYEON CONCERT: F.L.Y. [서울]",
+  "date": "2027-01-15",
+  "time": "19:00",
+  "timezone": "Asia/Seoul",
+  "city": "서울",
+  "country": "대한민국",
+  "countryCode": "KR",
+  "venue": "올림픽공원",
+  "presaleAt": null,
+  "generalSaleAt": null,
+  "ticketSeller": "멜론티켓",
+  "source": "KOPIS 공연예술통합전산망",
+  "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214353"
+ },
+ {
+  "id": "kopis-PF308030-2",
+  "artistId": "taeyeon",
+  "kind": "concert",
+  "title": "TAEYEON CONCERT: F.L.Y. [서울]",
+  "date": "2027-01-16",
+  "time": "17:00",
+  "timezone": "Asia/Seoul",
+  "city": "서울",
+  "country": "대한민국",
+  "countryCode": "KR",
+  "venue": "올림픽공원",
+  "presaleAt": null,
+  "generalSaleAt": null,
+  "ticketSeller": "멜론티켓",
+  "source": "KOPIS 공연예술통합전산망",
+  "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214353"
+ },
+ {
   "id": "kopis-PF305189-2",
   "artistId": "nct-wish",
   "kind": "concert",
@@ -124,6 +178,24 @@
   "ticketSeller": "멜론티켓",
   "source": "KOPIS 공연예술통합전산망",
   "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214071"
+ },
+ {
+  "id": "kopis-PF308030-3",
+  "artistId": "taeyeon",
+  "kind": "concert",
+  "title": "TAEYEON CONCERT: F.L.Y. [서울]",
+  "date": "2027-01-17",
+  "time": "17:00",
+  "timezone": "Asia/Seoul",
+  "city": "서울",
+  "country": "대한민국",
+  "countryCode": "KR",
+  "venue": "올림픽공원",
+  "presaleAt": null,
+  "generalSaleAt": null,
+  "ticketSeller": "멜론티켓",
+  "source": "KOPIS 공연예술통합전산망",
+  "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214353"
  },
  {
   "id": "kopis-PF308031-1",
@@ -180,6 +252,24 @@
   "sourceUrl": "http://ticket.interpark.com/Ticket/Goods/GoodsInfo.asp?GoodsCode=26015983"
  },
  {
+  "id": "kopis-PF309431-1",
+  "artistId": "kickflip",
+  "kind": "concert",
+  "title": "KickFlip the 1st Tour: KICK OFF THE WALL [서울]",
+  "date": "2027-01-29",
+  "time": "19:00",
+  "timezone": "Asia/Seoul",
+  "city": "서울",
+  "country": "대한민국",
+  "countryCode": "KR",
+  "venue": "KBS스포츠월드",
+  "presaleAt": null,
+  "generalSaleAt": null,
+  "ticketSeller": "NHN티켓링크",
+  "source": "KOPIS 공연예술통합전산망",
+  "sourceUrl": "http://www.ticketlink.co.kr/product/67641"
+ },
+ {
   "id": "kopis-PF309127-1",
   "artistId": "ive",
   "kind": "concert",
@@ -196,6 +286,24 @@
   "ticketSeller": "멜론티켓",
   "source": "KOPIS 공연예술통합전산망",
   "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214368"
+ },
+ {
+  "id": "kopis-PF309431-2",
+  "artistId": "kickflip",
+  "kind": "concert",
+  "title": "KickFlip the 1st Tour: KICK OFF THE WALL [서울]",
+  "date": "2027-01-30",
+  "time": "18:00",
+  "timezone": "Asia/Seoul",
+  "city": "서울",
+  "country": "대한민국",
+  "countryCode": "KR",
+  "venue": "KBS스포츠월드",
+  "presaleAt": null,
+  "generalSaleAt": null,
+  "ticketSeller": "NHN티켓링크",
+  "source": "KOPIS 공연예술통합전산망",
+  "sourceUrl": "http://www.ticketlink.co.kr/product/67641"
  },
  {
   "id": "kopis-PF309127-2",
@@ -232,5 +340,23 @@
   "ticketSeller": "멜론티켓",
   "source": "KOPIS 공연예술통합전산망",
   "sourceUrl": "https://ticket.melon.com/performance/index.htm?prodId=214368"
+ },
+ {
+  "id": "kopis-PF309431-3",
+  "artistId": "kickflip",
+  "kind": "concert",
+  "title": "KickFlip the 1st Tour: KICK OFF THE WALL [서울]",
+  "date": "2027-01-31",
+  "time": "17:00",
+  "timezone": "Asia/Seoul",
+  "city": "서울",
+  "country": "대한민국",
+  "countryCode": "KR",
+  "venue": "KBS스포츠월드",
+  "presaleAt": null,
+  "generalSaleAt": null,
+  "ticketSeller": "NHN티켓링크",
+  "source": "KOPIS 공연예술통합전산망",
+  "sourceUrl": "http://www.ticketlink.co.kr/product/67641"
  }
 ]
