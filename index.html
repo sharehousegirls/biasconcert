@@ -84,11 +84,21 @@
 
   <div class="banner" role="note">
     <strong>실데이터 안내:</strong> 아래 일정은 KOPIS(공연예술통합전산망) OpenAPI로 매일 자동 수집하는 (이 화면 반영 2026-12-30) <strong>실제 공연 일정</strong>입니다.
-    팔로우 대상 52팀 중 향후 약 3개월 안에 KOPIS에 등록된 공연만 표시되며, 해외 공연은 공식 공지로 검증한 큐레이션만 표시됩니다. 북미·유럽은 Ticketmaster 승인 대기 중이라 아직 데이터가 없습니다(공연이 없다는 뜻이 아닙니다). 예매 오픈 일시는 출처에 없으면 "미정"으로 표시됩니다.
+    팔로우 대상 87팀 중 향후 약 3개월 안에 KOPIS에 등록된 공연만 표시되며, 해외 공연은 공식 공지로 검증한 큐레이션만 표시됩니다. 북미 공연은 SeatGeek으로 수집하고, 유럽은 Ticketmaster 승인 대기 중이라 아직 데이터가 없습니다(공연이 없다는 뜻이 아닙니다). 예매 오픈 일시는 출처에 없으면 "미정"으로 표시됩니다.
   </div>
 
   <section aria-labelledby="h-artists">
     <h2 id="h-artists">아티스트 팔로우</h2>
+    <div class="controls" style="margin-bottom:12px">
+      <button id="toggleArtists" aria-expanded="false">아티스트 전체 보기</button>
+      <label>정렬
+        <select id="artistSort" aria-label="아티스트 정렬">
+          <option value="abc">ABC순 (영문명)</option>
+          <option value="ko">가나다순 (한국어명)</option>
+        </select>
+      </label>
+      <input type="search" id="artistSearch" placeholder="아티스트 이름 검색" aria-label="아티스트 이름 검색" hidden>
+    </div>
     <div class="artists" id="artistChips"></div>
     <p class="hint" id="followSummary"></p>
   </section>
@@ -137,7 +147,7 @@
   </section>
 
   <footer>
-    데이터 출처: 국내 공연은 KOPIS(공연예술통합전산망) OpenAPI, 해외 공연은 공식 공지 큐레이션. 북미·유럽 Ticketmaster 연동은 승인 대기 중입니다.
+    데이터 출처: 국내 공연은 KOPIS(공연예술통합전산망) OpenAPI, 해외 공연은 공식 공지 큐레이션. 북미 공연은 SeatGeek, 유럽 Ticketmaster 연동은 승인 대기 중입니다.
     자료제공: (재)예술경영지원센터 공연예술통합전산망(www.kopis.or.kr). 큐레이션 일정은 공식 공지를 검증해 등록했습니다.
   </footer>
 </div>
@@ -494,6 +504,8 @@ function buildIcs(events, now){
 const STORAGE_KEY = "kpop-calendar-follows-v1";
 const $ = id => document.getElementById(id);
 let follows = loadFollows();
+let artistsExpanded = false;
+let artistSort = (() => { try{ return localStorage.getItem("kpop-calendar-artist-sort") || "abc"; }catch(e){ return "abc"; } })();
 let view = "calendar";
 const firstEvent = EVENTS.slice().sort((a, b) => a.date.localeCompare(b.date))[0];
 let cursor = (() => { const [y, m] = firstEvent.date.split("-").map(Number); return {y, m: m - 1}; })();
@@ -511,10 +523,23 @@ function saveFollows(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify([...follows])); }catch(e){ /* 저장 불가 환경 무시 */ }
 }
 
+function sortedArtists(list){
+  const key = artistSort === "ko" ? a => a.ko : a => a.name;
+  return list.slice().sort((a, b) => key(a).localeCompare(key(b), artistSort === "ko" ? "ko" : "en"));
+}
 function renderArtists(){
-  $("artistChips").innerHTML = ARTISTS.map(a =>
+  const q = ($("artistSearch").value || "").trim().toLowerCase();
+  let list = artistsExpanded ? ARTISTS : ARTISTS.filter(a => follows.has(a.id));
+  if(artistsExpanded && q){
+    list = list.filter(a => a.name.toLowerCase().includes(q) || a.ko.includes(q) ||
+      (a.aliases || []).some(x => x.toLowerCase().includes(q)));
+  }
+  list = sortedArtists(list);
+  $("artistChips").innerHTML = list.length ? list.map(a =>
     `<button class="artist" data-artist="${a.id}" aria-pressed="${follows.has(a.id)}">${a.name}<span class="ko">${a.ko}</span></button>`
-  ).join("");
+  ).join("") : (artistsExpanded
+    ? `<p class="hint">검색 결과가 없습니다.</p>`
+    : `<p class="hint">아직 팔로우한 아티스트가 없습니다. "아티스트 전체 보기"를 눌러 팔로우하세요.</p>`);
   document.querySelectorAll("[data-artist]").forEach(btn => {
     btn.addEventListener("click", () => {
       follows = toggleFollow(follows, btn.dataset.artist);
@@ -522,9 +547,12 @@ function renderArtists(){
       render();
     });
   });
+  $("toggleArtists").textContent = artistsExpanded ? "아티스트 접기" : `아티스트 전체 보기 (${ARTISTS.length}팀)`;
+  $("toggleArtists").setAttribute("aria-expanded", String(artistsExpanded));
+  $("artistSearch").hidden = !artistsExpanded;
   $("followSummary").textContent = follows.size
-    ? `팔로우 중: ${[...follows].map(id => ARTIST_BY_ID[id].name).join(", ")} (이 기기에 저장됨)`
-    : "아직 팔로우한 아티스트가 없습니다. 눌러서 팔로우하세요.";
+    ? `팔로우 중 ${follows.size}팀: ${sortedArtists([...follows].map(id => ARTIST_BY_ID[id])).map(a => a.name).join(", ")} (이 기기에 저장됨)`
+    : "";
 }
 
 function currentFiltered(){
@@ -650,6 +678,14 @@ function init(){
   $("countryOptions").innerHTML =
     countries.map(([code, name]) => `<option value="country:${code}">${name}</option>`).join("");
   $("search").addEventListener("input", render);
+  $("artistSort").value = artistSort;
+  $("artistSort").addEventListener("change", () => {
+    artistSort = $("artistSort").value;
+    try{ localStorage.setItem("kpop-calendar-artist-sort", artistSort); }catch(e){}
+    renderArtists();
+  });
+  $("toggleArtists").addEventListener("click", () => { artistsExpanded = !artistsExpanded; renderArtists(); });
+  $("artistSearch").addEventListener("input", renderArtists);
   $("regionFilter").addEventListener("change", render);
   $("followOnly").addEventListener("change", render);
   $("showTribute").addEventListener("change", render);
