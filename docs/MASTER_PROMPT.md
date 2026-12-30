@@ -8,7 +8,7 @@
 - 서비스명: **BiasConcert** (bias = K-pop 팬덤에서 "최애")
 - 한 줄 정의: 좋아하는 가수를 팔로우하면 그 가수의 전세계 공연 일정과
   티켓 오픈 정보를 한 캘린더에서 보고, 내 캘린더로 가져갈 수 있는 서비스
-- 시작 범위: K-pop 아티스트 52팀, 대한민국 내 공연 + 세계공연(월드투어)
+- 시작 범위: K-pop 아티스트 87팀, 대한민국 내 공연 + 세계공연(월드투어)
 - 확장 방향: 전세계 가수로 로스터 확장
 - 도메인: biasconcert.com (Cloudflare Registrar, 연 US$11.17, 자동 갱신)
 - 연락 이메일: contact@biasconcert.com (Cloudflare Email Routing → Gmail 전달)
@@ -39,7 +39,7 @@
 평가자는 자체 평가자, Gemini, ChatGPT 각각. 아이디어마다 열=평가 기준,
 행=평가자, 총합점수 열을 둔 표로 발표한다.
 
-## 3. 아티스트 로스터 (52팀)
+## 3. 아티스트 로스터 (87팀)
 
 - 남자 그룹 19: BTS, SEVENTEEN, Stray Kids, ENHYPEN, TXT, NCT 127,
   NCT DREAM, NCT WISH, EXO, ATEEZ, RIIZE, BOYNEXTDOOR, ZEROBASEONE,
@@ -47,13 +47,16 @@
 - 여자 그룹 14: BLACKPINK, TWICE, IVE, aespa, LE SSERAFIM, ITZY,
   (G)I-DLE, ILLIT, BABYMONSTER, Hearts2Hearts, KiiiKiii,
   ALLDAY PROJECT, MEOVV, izna
-- 솔로 19: IU, G-DRAGON, 태연, 태민, 백현, LISA, JENNIE, ROSÉ, JISOO,
-  민호, 카이, 정국, 제이홉, 지민, 뷔, RM, 슈가, 진, 도경수
+- 솔로 54: IU, G-DRAGON, 태연, 태민, 백현, LISA, JENNIE, ROSÉ, JISOO,
+  민호, 카이, 정국, 제이홉, 지민, 뷔, RM, 슈가, 진, 도경수, 나연, 지효,
+  쯔위, 채영, 디에잇, 준, 디노, 연준, 태용, 유타, 도영, 재현, 해찬, 텐,
+  쿤, 샤오쥔, 런쥔, 천러, 수호, 시우민, 레이, 첸, 찬열, 민기, 예지, 유나,
+  채령, 미연, 민니, 소연, 우기, 성한빈, 김지웅, 리오, 우찬
 
 2026-12-30 사용자 승인으로 24→32팀(신생 5+솔로 3), 이어서 2차 후보
 10팀·그룹 멤버 솔로 8명 추가와 NCT 유닛 분리(127/DREAM/WISH)로
-52팀이 됐다. 멤버 솔로는 단독 공연·팬미팅 실적이나 솔로 앨범 활동이
-있는 멤버 위주로 등록했다.
+52팀이 됐고, 같은 날 현 멤버 중 솔로 앨범 발매나 솔로 콘서트 전적이
+있는 35명을 추가해 87팀이 됐다. 전 멤버와 유닛은 등록하지 않는다.
 
 ## 4. 대륙별 데이터 전략
 

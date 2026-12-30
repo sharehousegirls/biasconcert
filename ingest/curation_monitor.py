@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# 로스터 24팀: 검색어(공식 발표 감지용)와 소속사
+# 로스터 87팀: 검색어(공식 발표 감지용)와 소속사
 ARTISTS = [
     ("bts", "BTS", "HYBE"), ("seventeen", "SEVENTEEN", "HYBE"),
     ("stray-kids", "Stray Kids", "JYP"), ("enhypen", "ENHYPEN", "HYBE"),
@@ -59,6 +59,41 @@ ARTISTS = [
     ("suga", "SUGA 슈가", "HYBE"),
     ("jin", "JIN 진", "HYBE"),
     ("do", "D.O. 도경수", "BLITZWAY"),
+    ("nayeon", "NAYEON 나연", "JYP"),
+    ("jihyo", "JIHYO 지효", "JYP"),
+    ("tzuyu", "TZUYU 쯔위", "JYP"),
+    ("chaeyoung", "CHAEYOUNG 채영", "JYP"),
+    ("the8", "THE 8 디에잇", "HYBE"),
+    ("jun", "JUN 준", "HYBE"),
+    ("dino", "DINO 디노", "HYBE"),
+    ("yeonjun", "YEONJUN 연준", "HYBE"),
+    ("taeyong", "TAEYONG 태용", "SM"),
+    ("yuta", "YUTA 유타", "SM"),
+    ("doyoung", "DOYOUNG 도영", "SM"),
+    ("jaehyun", "JAEHYUN 재현", "SM"),
+    ("haechan", "HAECHAN 해찬", "SM"),
+    ("ten", "TEN 텐", "SM"),
+    ("kun", "KUN 쿤", "SM"),
+    ("xiaojun", "XIAOJUN 샤오쥔", "SM"),
+    ("renjun", "RENJUN 런쥔", "SM"),
+    ("chenle", "CHENLE 천러", "SM"),
+    ("suho", "SUHO 수호", "SM"),
+    ("xiumin", "XIUMIN 시우민", "INB100"),
+    ("lay", "LAY 레이", "Chromosome"),
+    ("chen", "CHEN 첸", "INB100"),
+    ("chanyeol", "CHANYEOL 찬열", "SM"),
+    ("mingi", "MINGI 민기", "KQ"),
+    ("yeji", "YEJI 예지", "JYP"),
+    ("yuna", "YUNA 유나", "JYP"),
+    ("chaeryeong", "CHAERYEONG 채령", "JYP"),
+    ("miyeon", "MIYEON 미연", "Cube"),
+    ("minnie", "MINNIE 민니", "Cube"),
+    ("soyeon", "SOYEON 소연", "Cube"),
+    ("yuqi", "YUQI 우기", "Cube"),
+    ("sung-hanbin", "SUNG HAN BIN 성한빈", "WAKEONE"),
+    ("kim-jiwoong", "KIM JI WOONG 김지웅", "WAKEONE"),
+    ("leo", "LEO 리오", "WAKEONE"),
+    ("woochan", "WOOCHAN 우찬", "THEBLACKLABEL"),
 ]
 
 # 큐레이션 대상 지역(동남아·대만·홍콩·일본)과 현지 예매처(교차 검증용)
