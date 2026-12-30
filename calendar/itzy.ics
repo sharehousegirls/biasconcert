@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ITZY 공연 일정
+BEGIN:VEVENT
+UID:sg-19026741@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270131T020000Z
+DTEND:20270131T050000Z
+SUMMARY:Itzy (21+)
+LOCATION:Middle East Restaurant and Nightclub\, Cambridge\, US
+DESCRIPTION:아티스트: ITZY\n예매처: SeatGeek\n데이터 출처: Se
+ atGeek\nhttps://seatgeek.com/itzy-tickets/cambridge-massachusetts-middle
+ -east-restaurant-and-nightclub-2027-01-30-9-pm/concert/19026741
+END:VEVENT
+END:VCALENDAR

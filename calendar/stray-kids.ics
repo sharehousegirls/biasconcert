@@ -6,7 +6,7 @@ METHOD:PUBLISH
 X-WR-CALNAME:Stray Kids 공연 일정
 BEGIN:VEVENT
 UID:kopis-PF308489-1@biasconcert.com
-DTSTAMP:20261230T014613Z
+DTSTAMP:20261230T050119Z
 DTSTART:20270101T090000Z
 DTEND:20270101T120000Z
 SUMMARY:Stray Kids World Tour: RUN IT SEOUL SPECIAL
@@ -17,7 +17,7 @@ DESCRIPTION:아티스트: Stray Kids\n예매처: 놀유니버스\n데이
 END:VEVENT
 BEGIN:VEVENT
 UID:kopis-PF308489-2@biasconcert.com
-DTSTAMP:20261230T014613Z
+DTSTAMP:20261230T050119Z
 DTSTART:20270102T080000Z
 DTEND:20270102T110000Z
 SUMMARY:Stray Kids World Tour: RUN IT SEOUL SPECIAL
@@ -25,5 +25,170 @@ LOCATION:고척스카이돔\, 서울\, 대한민국
 DESCRIPTION:아티스트: Stray Kids\n예매처: 놀유니버스\n데이
  터 출처: KOPIS 공연예술통합전산망\nhttp://ticket.interpark.c
  om/Ticket/Goods/GoodsInfo.asp?GoodsCode=26016788
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753034@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270517T023000Z
+DTEND:20270517T053000Z
+SUMMARY:Stray Kids
+LOCATION:Lumen Field\, Seattle\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/seattle-washingto
+ n-lumen-field-2027-05-16-7-30-pm/concert/18753034
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753052@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270520T023000Z
+DTEND:20270520T053000Z
+SUMMARY:Stray Kids
+LOCATION:BC Place Stadium\, Vancouver\, Canada
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/vancouver-canada-
+ bc-place-stadium-2027-05-19-7-30-pm/concert/18753052
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753035@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270523T023000Z
+DTEND:20270523T053000Z
+SUMMARY:Stray Kids
+LOCATION:Levi's Stadium\, Santa Clara\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/santa-clara-calif
+ ornia-levi-s-stadium-2027-05-22-7-30-pm/concert/18753035
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753036@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270526T023000Z
+DTEND:20270526T053000Z
+SUMMARY:Stray Kids
+LOCATION:Petco Park\, San Diego\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/san-diego-califor
+ nia-petco-park-2027-05-25-7-30-pm/concert/18753036
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753032@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270530T023000Z
+DTEND:20270530T053000Z
+SUMMARY:Stray Kids
+LOCATION:SoFi Stadium\, Inglewood\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/inglewood-califor
+ nia-sofi-stadium-2027-05-29-7-30-pm/concert/18753032
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18633460@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270604T003000Z
+DTEND:20270604T033000Z
+SUMMARY:Stray Kids World Tour [RUN IT ARLINGTON]
+LOCATION:AT&T Stadium\, Arlington\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/arlington-texas-a
+ t-t-stadium-2027-06-03-7-30-pm/concert/18633460
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753031@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270606T003000Z
+DTEND:20270606T033000Z
+SUMMARY:Stray Kids
+LOCATION:Reliant Stadium\, Houston\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/houston-texas-rel
+ iant-stadium-2027-06-05-7-30-pm/concert/18753031
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753033@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270608T233000Z
+DTEND:20270609T023000Z
+SUMMARY:Stray Kids
+LOCATION:Mercedes-Benz Stadium\, Atlanta\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/atlanta-georgia-m
+ ercedes-benz-stadium-2027-06-08-7-30-pm/concert/18753033
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753043@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270611T233000Z
+DTEND:20270612T023000Z
+SUMMARY:Stray Kids
+LOCATION:Hard Rock Stadium\, Miami Gardens\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/miami-gardens-flo
+ rida-hard-rock-stadium-2027-06-11-7-30-pm/concert/18753043
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753045@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270614T233000Z
+DTEND:20270615T023000Z
+SUMMARY:Stray Kids
+LOCATION:Camping World Stadium\, Orlando\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/orlando-florida-c
+ amping-world-stadium-2027-06-14-7-30-pm/concert/18753045
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753046@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270619T003000Z
+DTEND:20270619T033000Z
+SUMMARY:Stray Kids
+LOCATION:Soldier Field\, Chicago\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/chicago-illinois-
+ soldier-field-2027-06-18-7-30-pm/concert/18753046
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18792968@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270620T003000Z
+DTEND:20270620T033000Z
+SUMMARY:Stray Kids
+LOCATION:Soldier Field\, Chicago\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/chicago-illinois-
+ soldier-field-2027-06-19-7-30-pm/concert/18792968
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18731347@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270622T233000Z
+DTEND:20270623T023000Z
+SUMMARY:Stray Kids World Tour [RUN IT BALTIMORE]
+LOCATION:M&T Bank Stadium\, Baltimore\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/baltimore-marylan
+ d-m-t-bank-stadium-2027-06-22-7-30-pm/concert/18731347
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753050@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270625T233000Z
+DTEND:20270626T023000Z
+SUMMARY:Stray Kids
+LOCATION:Rogers Stadium - Toronto\, Toronto\, Canada
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/toronto-canada-ro
+ gers-stadium-toronto-2027-06-25-7-30-pm/concert/18753050
+END:VEVENT
+BEGIN:VEVENT
+UID:sg-18753048@biasconcert.com
+DTSTAMP:20261230T050119Z
+DTSTART:20270629T233000Z
+DTEND:20270630T023000Z
+SUMMARY:Stray Kids
+LOCATION:MetLife Stadium\, East Rutherford\, US
+DESCRIPTION:아티스트: Stray Kids\n예매처: SeatGeek\n데이터 출
+ 처: SeatGeek\nhttps://seatgeek.com/stray-kids-tickets/east-rutherford-n
+ ew-jersey-metlife-stadium-2027-06-29-7-30-pm/concert/18753048
 END:VEVENT
 END:VCALENDAR
