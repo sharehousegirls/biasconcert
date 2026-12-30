@@ -82,6 +82,9 @@ def fetch_events(client_id: str, keyword: str, per_page: int) -> list[dict]:
     params = {"client_id": client_id, "q": keyword,
               "taxonomies.name": "concert", "per_page": per_page,
               "sort": "datetime_local.asc"}
+    secret = os.environ.get("SEATGEEK_CLIENT_SECRET", "").strip()
+    if secret:
+        params["client_secret"] = secret
     url = f"{BASE}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={"User-Agent": "kpop-concert-calendar/0.1"})
     last = None
@@ -93,7 +96,12 @@ def fetch_events(client_id: str, keyword: str, per_page: int) -> list[dict]:
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             code = getattr(e, "code", None)
             if code is not None and code < 500 and code != 429:
-                raise
+                body = ""
+                try:
+                    body = e.read().decode("utf-8", "replace")[:500]
+                except Exception:
+                    pass
+                raise RuntimeError(f"SeatGeek HTTP {code}: {body}") from e
             last = e
             if i < 3:
                 time.sleep(2 ** i * 2)
