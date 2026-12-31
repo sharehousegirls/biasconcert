@@ -80,6 +80,7 @@
   <header>
     <h1>K-pop 공연 일정 캘린더</h1>
     <p>좋아하는 아티스트를 팔로우하면 국내 공연과 월드투어 일정을 한 캘린더에서 보고, 내 캘린더 파일(.ics)로 내보낼 수 있습니다. 프로토타입 v0.2 (KOPIS 실데이터)</p>
+    <button id="requestOpen" type="button">요청하기</button>
   </header>
 
 
@@ -158,6 +159,28 @@
     아프리카: 남아프리카공화국
   </footer>
 </div>
+
+<dialog id="requestDialog" aria-labelledby="requestTitle">
+  <div class="detail">
+    <h3 id="requestTitle">요청하기</h3>
+    <div role="tablist" aria-label="요청 종류" style="display:flex;gap:8px;margin:12px 0">
+      <button type="button" id="tabFeature" role="tab" aria-selected="true">기능 요청</button>
+      <button type="button" id="tabArtist" role="tab" aria-selected="false">가수 추가</button>
+    </div>
+    <div id="paneFeature">
+      <label>원하는 기능<br><textarea id="featureText" rows="5" style="width:100%" placeholder="어떤 기능이 있으면 좋을지 적어주세요"></textarea></label>
+    </div>
+    <div id="paneArtist" hidden>
+      <label>가수 이름<br><input id="artistName" type="text" style="width:100%" placeholder="예: 그룹명 또는 솔로 이름"></label>
+      <label>추가 설명 (선택)<br><textarea id="artistNote" rows="3" style="width:100%" placeholder="소속 그룹, 영문 표기 등"></textarea></label>
+    </div>
+    <p style="font-size:13px;color:#666">보내기를 누르면 메일 앱이 열리고, 작성한 내용이 채워진 메일이 contact@biasconcert.com으로 발송 준비됩니다.</p>
+    <div class="close-row">
+      <button type="button" id="requestClose">닫기</button>
+      <button type="button" id="requestSend">보내기</button>
+    </div>
+  </div>
+</dialog>
 
 <dialog id="detailDialog" aria-labelledby="detailTitle">
   <div class="detail">
@@ -708,6 +731,33 @@ function init(){
   });
 
   $("detailClose").addEventListener("click", () => $("detailDialog").close());
+  let requestKind = "feature";
+  const setRequestKind = (kind) => {
+    requestKind = kind;
+    $("tabFeature").setAttribute("aria-selected", String(kind === "feature"));
+    $("tabArtist").setAttribute("aria-selected", String(kind === "artist"));
+    $("paneFeature").hidden = kind !== "feature";
+    $("paneArtist").hidden = kind !== "artist";
+  };
+  $("requestOpen").addEventListener("click", () => $("requestDialog").showModal());
+  $("requestClose").addEventListener("click", () => $("requestDialog").close());
+  $("tabFeature").addEventListener("click", () => setRequestKind("feature"));
+  $("tabArtist").addEventListener("click", () => setRequestKind("artist"));
+  $("requestSend").addEventListener("click", () => {
+    let subject, body;
+    if (requestKind === "feature") {
+      const text = $("featureText").value.trim();
+      if (!text) { $("featureText").focus(); return; }
+      subject = "[BiasConcert] 기능 요청";
+      body = text;
+    } else {
+      const name = $("artistName").value.trim();
+      if (!name) { $("artistName").focus(); return; }
+      subject = "[BiasConcert] 가수 추가 요청: " + name;
+      body = "가수 이름: " + name + "\n" + $("artistNote").value.trim();
+    }
+    location.href = "mailto:contact@biasconcert.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  });
   $("detailExport").addEventListener("click", () => {
     if(detailEvent) downloadIcs([detailEvent], `${detailEvent.id}.ics`);
   });
