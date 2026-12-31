@@ -1,0 +1,113 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:TAEYONG 공연 일정
+BEGIN:VEVENT
+UID:cur-taeyong-pajang-20270220@biasconcert.com
+DTSTAMP:20261231T064931Z
+DTSTART:20270220T090000Z
+DTEND:20270220T120000Z
+SUMMARY:2027 TAEYONG CONCERT <TY TRACK II - PA:JANG> in 서울
+LOCATION:티켓링크 라이브 아레나\, 서울\, 대한민국
+DESCRIPTION:아티스트: TAEYONG\n예매처: 티켓링크\n데이터 출
+ 처: NCT 127 Weverse 공식 공지\nhttps://weverse.io/nct127/notice/419
+ 33
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyong-pajang-20270221@biasconcert.com
+DTSTAMP:20261231T064931Z
+DTSTART:20270221T080000Z
+DTEND:20270221T110000Z
+SUMMARY:2027 TAEYONG CONCERT <TY TRACK II - PA:JANG> in 서울
+LOCATION:티켓링크 라이브 아레나\, 서울\, 대한민국
+DESCRIPTION:아티스트: TAEYONG\n예매처: 티켓링크\n데이터 출
+ 처: NCT 127 Weverse 공식 공지\nhttps://weverse.io/nct127/notice/419
+ 33
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyong-pajang-20270306@biasconcert.com
+DTSTAMP:20261231T064931Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:2027 TAEYONG CONCERT <TY TRACK II - PA:JANG> in 마카오
+LOCATION:Studio City Event Center\, 마카오\, 마카오
+DESCRIPTION:아티스트: TAEYONG\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttp://w
+ ww.bandwagon.asia/articles/nct-s-taeyong-announces-2027-ty-track-pa-jang
+ -solo-tour-across-singapore-jakarta-bangkok-more
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyong-pajang-20270320@biasconcert.com
+DTSTAMP:20261231T064931Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:2027 TAEYONG CONCERT <TY TRACK II - PA:JANG> in 자카르타
+LOCATION:Tennis Indoor Senayan\, 자카르타\, 인도네시아
+DESCRIPTION:아티스트: TAEYONG\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttp://w
+ ww.bandwagon.asia/articles/nct-s-taeyong-announces-2027-ty-track-pa-jang
+ -solo-tour-across-singapore-jakarta-bangkok-more
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyong-pajang-20270327@biasconcert.com
+DTSTAMP:20261231T064931Z
+DTSTART;VALUE=DATE:20270327
+DTEND;VALUE=DATE:20270328
+SUMMARY:2027 TAEYONG CONCERT <TY TRACK II - PA:JANG> in 싱가포르
+LOCATION:Arena @ EXPO\, 싱가포르\, 싱가포르
+DESCRIPTION:아티스트: TAEYONG\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttp://w
+ ww.bandwagon.asia/articles/nct-s-taeyong-announces-2027-ty-track-pa-jang
+ -solo-tour-across-singapore-jakarta-bangkok-more
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyong-pajang-20270403@biasconcert.com
+DTSTAMP:20261231T064931Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:2027 TAEYONG CONCERT <TY TRACK II - PA:JANG> in 방콕
+LOCATION:Thunder Dome\, 방콕\, 태국
+DESCRIPTION:아티스트: TAEYONG\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttp://w
+ ww.bandwagon.asia/articles/nct-s-taeyong-announces-2027-ty-track-pa-jang
+ -solo-tour-across-singapore-jakarta-bangkok-more
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyong-pajang-20270406@biasconcert.com
+DTSTAMP:20261231T064931Z
+DTSTART;VALUE=DATE:20270406
+DTEND;VALUE=DATE:20270407
+SUMMARY:2027 TAEYONG CONCERT <TY TRACK II - PA:JANG> in 가오슝
+LOCATION:Kaohsiung Music Center\, 가오슝\, 대만
+DESCRIPTION:아티스트: TAEYONG\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttp://w
+ ww.bandwagon.asia/articles/nct-s-taeyong-announces-2027-ty-track-pa-jang
+ -solo-tour-across-singapore-jakarta-bangkok-more
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyong-pajang-20270423@biasconcert.com
+DTSTAMP:20261231T064931Z
+DTSTART;VALUE=DATE:20270423
+DTEND;VALUE=DATE:20270424
+SUMMARY:2027 TAEYONG CONCERT <TY TRACK II - PA:JANG> in 요코하마
+LOCATION:Yokohama Arena\, 요코하마\, 일본
+DESCRIPTION:아티스트: TAEYONG\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttp://w
+ ww.bandwagon.asia/articles/nct-s-taeyong-announces-2027-ty-track-pa-jang
+ -solo-tour-across-singapore-jakarta-bangkok-more
+END:VEVENT
+BEGIN:VEVENT
+UID:cur-taeyong-pajang-20270424@biasconcert.com
+DTSTAMP:20261231T064931Z
+DTSTART;VALUE=DATE:20270424
+DTEND;VALUE=DATE:20270425
+SUMMARY:2027 TAEYONG CONCERT <TY TRACK II - PA:JANG> in 요코하마
+LOCATION:Yokohama Arena\, 요코하마\, 일본
+DESCRIPTION:아티스트: TAEYONG\n예매처: 미정\n데이터 출처: S
+ M엔터테인먼트 공식 발표 (언론 보도 교차확인)\nhttp://w
+ ww.bandwagon.asia/articles/nct-s-taeyong-announces-2027-ty-track-pa-jang
+ -solo-tour-across-singapore-jakarta-bangkok-more
+END:VEVENT
+END:VCALENDAR
