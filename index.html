@@ -70,17 +70,23 @@
     input[type="search"]{min-width:140px}
     .detail dl{grid-template-columns:92px 1fr}
   }
+  button.btn-accent{background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;color:#fff;font-weight:700;font-size:15px;padding:11px 20px;border-radius:12px;box-shadow:0 4px 16px rgba(255,92,138,.35)}
+  button.btn-accent:hover{filter:brightness(1.1)}
+  #featureOpen{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:50;writing-mode:vertical-rl;letter-spacing:2px;padding:20px 13px;font-size:16px;border-radius:14px}
+  #requestDialog textarea,#requestDialog input[type="text"]{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px;margin:6px 0 12px;font-family:inherit}
+  #requestDialog button[role="tab"][aria-selected="true"]{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;color:#fff;font-weight:700}
+  @media (max-width:640px){#featureOpen{writing-mode:horizontal-tb;top:auto;bottom:18px;right:16px;transform:none;padding:14px 20px;letter-spacing:0}}
   .ics-link { display:inline-block; padding:8px 14px; margin:2px 4px 2px 0;
     border-radius:999px; background:#6c5ce7; color:#fff; text-decoration:none;
     font-size:14px; }
 </style>
 </head>
 <body>
+<button id="featureOpen" type="button" class="btn-accent">기능 요청</button>
 <div class="wrap">
   <header>
     <h1>K-pop 공연 일정 캘린더</h1>
     <p>좋아하는 아티스트를 팔로우하면 국내 공연과 월드투어 일정을 한 캘린더에서 보고, 내 캘린더 파일(.ics)로 내보낼 수 있습니다. 프로토타입 v0.2 (KOPIS 실데이터)</p>
-    <button id="requestOpen" type="button">요청하기</button>
   </header>
 
 
@@ -94,6 +100,7 @@
           <option value="ko">가나다순 (한국어명)</option>
         </select>
       </label>
+      <button id="artistOpen" type="button" class="btn-accent">+ 가수 추가</button>
       <input type="search" id="artistSearch" placeholder="아티스트 이름 검색" aria-label="아티스트 이름 검색" hidden>
     </div>
     <div class="artists" id="artistChips"></div>
@@ -739,7 +746,8 @@ function init(){
     $("paneFeature").hidden = kind !== "feature";
     $("paneArtist").hidden = kind !== "artist";
   };
-  $("requestOpen").addEventListener("click", () => $("requestDialog").showModal());
+  $("featureOpen").addEventListener("click", () => { setRequestKind("feature"); $("requestDialog").showModal(); });
+  $("artistOpen").addEventListener("click", () => { setRequestKind("artist"); $("requestDialog").showModal(); });
   $("requestClose").addEventListener("click", () => $("requestDialog").close());
   $("tabFeature").addEventListener("click", () => setRequestKind("feature"));
   $("tabArtist").addEventListener("click", () => setRequestKind("artist"));
