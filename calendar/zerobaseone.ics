@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//biasconcert//kpop-concert-calendar//KO
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:ZEROBASEONE 공연 일정
+BEGIN:VEVENT
+UID:kopis-PF309784-1@biasconcert.com
+DTSTAMP:20270101T015137Z
+DTSTART:20270205T103000Z
+DTEND:20270205T133000Z
+SUMMARY:ZEROBASEONE WORLD TOUR: INTO THE V [서울]
+LOCATION:고려대학교 화정체육관\, 서울\, 대한민국
+DESCRIPTION:아티스트: ZEROBASEONE\n예매처: 멜론티켓\n데이터
+  출처: KOPIS 공연예술통합전산망\nhttps://ticket.melon.com/per
+ formance/index.htm?prodId=214532
+END:VEVENT
+BEGIN:VEVENT
+UID:kopis-PF309784-2@biasconcert.com
+DTSTAMP:20270101T015137Z
+DTSTART:20270206T080000Z
+DTEND:20270206T110000Z
+SUMMARY:ZEROBASEONE WORLD TOUR: INTO THE V [서울]
+LOCATION:고려대학교 화정체육관\, 서울\, 대한민국
+DESCRIPTION:아티스트: ZEROBASEONE\n예매처: 멜론티켓\n데이터
+  출처: KOPIS 공연예술통합전산망\nhttps://ticket.melon.com/per
+ formance/index.htm?prodId=214532
+END:VEVENT
+BEGIN:VEVENT
+UID:kopis-PF309784-3@biasconcert.com
+DTSTAMP:20270101T015137Z
+DTSTART:20270207T080000Z
+DTEND:20270207T110000Z
+SUMMARY:ZEROBASEONE WORLD TOUR: INTO THE V [서울]
+LOCATION:고려대학교 화정체육관\, 서울\, 대한민국
+DESCRIPTION:아티스트: ZEROBASEONE\n예매처: 멜론티켓\n데이터
+  출처: KOPIS 공연예술통합전산망\nhttps://ticket.melon.com/per
+ formance/index.htm?prodId=214532
+END:VEVENT
+END:VCALENDAR
